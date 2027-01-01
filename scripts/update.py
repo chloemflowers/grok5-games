@@ -313,7 +313,7 @@ def render(data):
     L.append("4. 逐个打开已知的可玩页面，记录是否能访问、页面标题，以及页面是否提到 Grok 5。")
     L.append("5. 重新生成这份 README 和 data/games.json，有变化就提交；仓库简介（About）也会同步更新。")
     L.append("")
-    L.append("X 的搜索接口需要 API 令牌，所以 Action 不会直接搜索 X。X 上的新游戏需要补充到 data/curated.json，之后的每日运行会保留这些条目。")
+    L.append("X 的搜索接口需要 API 令牌，所以 Action 不会直接搜索 X。另外，GitHub 默认的 GITHUB_TOKEN 没有修改仓库简介的权限；要让每日运行自动改简介，需要在仓库 Secrets 里添加 REPO_DESCRIPTION_TOKEN（对这个仓库有 Administration: write 权限的 fine-grained token）。X 上的新游戏需要补充到 data/curated.json，之后的每日运行会保留这些条目。")
     L.append("")
     L.append("本地运行：python3 scripts/update.py")
     L.append("")

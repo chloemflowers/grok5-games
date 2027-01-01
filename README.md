@@ -3,8 +3,8 @@
 收集用 Grok 5（2026 年 12 月 31 日开放 beta）制作的游戏、可游玩的 3D 世界和相关开源仓库。来源包括 X 上的公开帖子、GitHub 仓库、Grok 5 官方发布页和各个可玩页面。
 
 - 人工核对的条目：**36** 条，其中游戏 **31** 款，其余是可游玩的 3D 世界、场景演示和合集
-- GitHub 每日自动发现的仓库：**0** 个
-- 最近更新：2027-01-01 20:55（北京时间）
+- GitHub 每日自动发现的仓库：**1** 个
+- 最近更新：2027-01-01 21:00（北京时间）
 - 首次收集：2027-01-01（北京时间）
 
 > 「Grok 5 游戏」在这些来源里基本都指**用 Grok 5 做出来的游戏**，包括官方演示和网友作品，不是以 Grok 5 为题材的游戏。每条都附上来源链接；只在汇总帖里出现、页面本身没有注明模型的条目，会在说明里写清楚。
@@ -62,7 +62,9 @@
 
 ## GitHub 每日自动发现
 
-目前没有发现上面清单之外的新仓库。
+| 仓库 | 描述 | 主页 | 星标 | 首次发现 |
+|---|---|---|---|---|
+| [xianyu110/grok5-games](https://github.com/xianyu110/grok5-games) | Grok 5 游戏收集：36 条人工核对条目（31 款游戏），GitHub 自动发现 0 个仓库。来源：X、GitHub、官方发布页。每日自动更新，最近 2027-01-01 | — | 0 | 2027-01-01 |
 
 ## 官方发布页上的试玩链接
 
@@ -110,6 +112,6 @@ GitHub Actions 工作流 [update.yml](.github/workflows/update.yml) 每天北京
 4. 逐个打开已知的可玩页面，记录是否能访问、页面标题，以及页面是否提到 Grok 5。
 5. 重新生成这份 README 和 data/games.json，有变化就提交；仓库简介（About）也会同步更新。
 
-X 的搜索接口需要 API 令牌，所以 Action 不会直接搜索 X。X 上的新游戏需要补充到 data/curated.json，之后的每日运行会保留这些条目。
+X 的搜索接口需要 API 令牌，所以 Action 不会直接搜索 X。另外，GitHub 默认的 GITHUB_TOKEN 没有修改仓库简介的权限；要让每日运行自动改简介，需要在仓库 Secrets 里添加 REPO_DESCRIPTION_TOKEN（对这个仓库有 Administration: write 权限的 fine-grained token）。X 上的新游戏需要补充到 data/curated.json，之后的每日运行会保留这些条目。
 
 本地运行：python3 scripts/update.py

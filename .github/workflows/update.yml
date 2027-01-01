@@ -43,11 +43,21 @@ jobs:
       - name: Update repository description
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DESC_TOKEN: ${{ secrets.REPO_DESCRIPTION_TOKEN }}
         run: |
           desc=$(cat .description)
           current=$(gh api "repos/$GITHUB_REPOSITORY" --jq '.description // ""')
           if [ "$desc" != "$current" ]; then
-            gh api -X PATCH "repos/$GITHUB_REPOSITORY" -f description="$desc" --jq .description
+            # The default GITHUB_TOKEN cannot edit repository settings (HTTP 403).
+            # If a fine-grained token with Administration: write is stored as REPO_DESCRIPTION_TOKEN, use it.
+            if [ -n "$DESC_TOKEN" ]; then
+              GH_TOKEN="$DESC_TOKEN" gh api -X PATCH "repos/$GITHUB_REPOSITORY" -f description="$desc" --jq .description
+            elif gh api -X PATCH "repos/$GITHUB_REPOSITORY" -f description="$desc" --jq .description 2>/tmp/desc_err; then
+              :
+            else
+              cat /tmp/desc_err
+              echo "::warning::Could not update the repository description with GITHUB_TOKEN. Add a fine-grained token (Administration: write) as secret REPO_DESCRIPTION_TOKEN to enable it."
+            fi
           else
             echo "Description unchanged."
           fi
