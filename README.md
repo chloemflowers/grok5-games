@@ -3,8 +3,8 @@
 收集用 Grok 5（2026 年 12 月 31 日开放 beta）制作的游戏、可游玩的 3D 世界和相关开源仓库。来源包括 X 上的公开帖子、GitHub 仓库、Grok 5 官方发布页和各个可玩页面。
 
 - 人工核对的条目：**36** 条，其中游戏 **31** 款，其余是可游玩的 3D 世界、场景演示和合集
-- GitHub 每日自动发现的仓库：**0** 个
-- 最近更新：2027-01-01 21:03（北京时间）
+- GitHub 每日自动发现的仓库：**1** 个
+- 最近更新：2027-01-01 21:05（北京时间）
 - 首次收集：2027-01-01（北京时间）
 
 > 「Grok 5 游戏」在这些来源里基本都指**用 Grok 5 做出来的游戏**，包括官方演示和网友作品，不是以 Grok 5 为题材的游戏。每条都附上来源链接；只在汇总帖里出现、页面本身没有注明模型的条目，会在说明里写清楚。
@@ -62,7 +62,9 @@
 
 ## GitHub 每日自动发现
 
-目前没有发现上面清单之外的新仓库。
+| 仓库 | 描述 | 主页 | 星标 | 首次发现 |
+|---|---|---|---|---|
+| [s045pd/awesome-grok5-videos](https://github.com/s045pd/awesome-grok5-videos) | Curated showcase of AI-generated videos, interactive 3D scenes, motion graphics, and playable demos built with Grok 5. | [https://skillbay.dev/ai-videos/grok-5](https://skillbay.dev/ai-videos/grok-5) | 0 | 2027-01-01 |
 
 ## 官方发布页上的试玩链接
 
@@ -93,6 +95,7 @@
 | Dune II Browser Skirmish | [https://dune2v.fly.dev/](https://dune2v.fly.dev/) | 可访问 | Dune II — Browser Skirmish | 否 |
 | Kill the Sky | [https://kill-the-sky.apps.grok.bot/](https://kill-the-sky.apps.grok.bot/) | 可访问 | Kill the Sky | 否 |
 | Where Is Starman? | [https://starman.apps.grok.bot/](https://starman.apps.grok.bot/) | 可访问 | Where Is Starman? · Tesla Roadster Tracker | 否 |
+| s045pd/awesome-grok5-videos | [https://skillbay.dev/ai-videos/grok-5](https://skillbay.dev/ai-videos/grok-5) | HTTP 404 | — | 否 |
 
 ## 查过但没有收录
 

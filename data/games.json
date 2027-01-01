@@ -1,6 +1,6 @@
 {
   "collected_at": "2027-01-01",
-  "updated_at": "2027-01-01 21:03",
+  "updated_at": "2027-01-01 21:05",
   "entries": [
     {
       "id": "sf-racing",
@@ -733,7 +733,27 @@
       ]
     }
   ],
-  "github_discovered": [],
+  "github_discovered": [
+    {
+      "id": "gh-s045pd-awesome-grok5-videos",
+      "name": "s045pd/awesome-grok5-videos",
+      "category": "github-auto",
+      "kind": "repo",
+      "summary": "Curated showcase of AI-generated videos, interactive 3D scenes, motion graphics, and playable demos built with Grok 5.",
+      "play_url": "https://skillbay.dev/ai-videos/grok-5",
+      "repo_url": "https://github.com/s045pd/awesome-grok5-videos",
+      "stars": 0,
+      "repo_created": "2027-01-01",
+      "first_seen": "2027-01-01",
+      "sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/s045pd/awesome-grok5-videos",
+          "label": "s045pd/awesome-grok5-videos"
+        }
+      ]
+    }
+  ],
   "official_page": {
     "ok": true,
     "status": 200,
@@ -902,6 +922,14 @@
       "status": 200,
       "reachable": true,
       "title": "Where Is Starman? · Tesla Roadster Tracker",
+      "mentions_grok5": false,
+      "checked": "2027-01-01"
+    },
+    "gh-s045pd-awesome-grok5-videos": {
+      "url": "https://skillbay.dev/ai-videos/grok-5",
+      "status": 404,
+      "reachable": false,
+      "title": "",
       "mentions_grok5": false,
       "checked": "2027-01-01"
     }
