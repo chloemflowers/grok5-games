@@ -1,6 +1,6 @@
 {
   "collected_at": "2027-01-01",
-  "updated_at": "2027-01-01 21:01",
+  "updated_at": "2027-01-01 21:02",
   "entries": [
     {
       "id": "sf-racing",
@@ -733,7 +733,27 @@
       ]
     }
   ],
-  "github_discovered": [],
+  "github_discovered": [
+    {
+      "id": "gh-xianyu110-grok5-games",
+      "name": "xianyu110/grok5-games",
+      "category": "github-auto",
+      "kind": "repo",
+      "summary": "Grok 5 游戏收集：36 条人工核对条目（31 款游戏），GitHub 自动发现 0 个仓库。来源：X、GitHub、官方发布页。每日自动更新，最近 2027-01-01",
+      "play_url": null,
+      "repo_url": "https://github.com/xianyu110/grok5-games",
+      "stars": 0,
+      "repo_created": "2027-01-01",
+      "first_seen": "2027-01-01",
+      "sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/xianyu110/grok5-games",
+          "label": "xianyu110/grok5-games"
+        }
+      ]
+    }
+  ],
   "official_page": {
     "ok": true,
     "status": 200,
