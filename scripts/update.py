@@ -29,6 +29,8 @@ OFFICIAL = "https://spacexsi.com/news/grok-5"
 UA = "Mozilla/5.0 (compatible; grok5-games-collector/1.0)"
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 SELF = os.environ.get("GITHUB_REPOSITORY", "") or "chloemflowers/grok5-games"
+# Earlier copies of this collector, never list them as discovered games.
+SELF_COPIES = {"chloemflowers/grok5-games", "xianyu110/grok5-games"}
 
 GROK5 = re.compile(r"grok[\s_-]?5(?![\d.])", re.I)
 GAME = re.compile(r"\b(game|games|gamedev|gameplay|playable|roguelite|roguelike|shooter|racing|rpg|platformer|arcade)\b|游戏", re.I)
@@ -124,7 +126,7 @@ def github_search(known_repos, excluded_repos, previous):
         ok += 1
         for it in json.loads(body).get("items", []):
             full = it["full_name"]
-            if SELF and full.lower() == SELF.lower():
+            if (SELF and full.lower() == SELF.lower()) or full.lower() in SELF_COPIES:
                 continue
             if full.lower() in known_repos or full.lower() in excluded_repos or it.get("fork"):
                 continue
