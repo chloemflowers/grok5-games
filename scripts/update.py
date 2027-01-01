@@ -28,7 +28,7 @@ README = os.path.join(ROOT, "README.md")
 OFFICIAL = "https://spacexsi.com/news/grok-5"
 UA = "Mozilla/5.0 (compatible; grok5-games-collector/1.0)"
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
-SELF = os.environ.get("GITHUB_REPOSITORY", "")
+SELF = os.environ.get("GITHUB_REPOSITORY", "") or "xianyu110/grok5-games"
 
 GROK5 = re.compile(r"grok[\s_-]?5(?![\d.])", re.I)
 GAME = re.compile(r"\b(game|games|gamedev|gameplay|playable|roguelite|roguelike|shooter|racing|rpg|platformer|arcade)\b|游戏", re.I)
