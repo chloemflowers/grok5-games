@@ -6,7 +6,7 @@ Sources
   2. GitHub repository search - new public repos whose name, description or README ties them to Grok 5 and to games.
   3. Official launch page   - https://spacexsi.com/news/grok-5 (game demos and their play links).
   4. Playable game pages    - pages linked from known entries; records whether they are reachable and whether they mention Grok 5.
-  X itself is not queried here: the X API needs a bearer token. X findings live in data/curated.json.
+  5. X posts via Keenable - keyless web search (POST https://api.keenable.ai/v1/search/public) with site:x.com queries.
 
 Standard library only. Set GITHUB_TOKEN to raise the GitHub search rate limit (the default Actions token works).
 The repository description is updated by the workflow from the text written to .description.
@@ -16,6 +16,9 @@ import html
 import json
 import os
 import re
+import shutil
+import subprocess
+import tempfile
 import sys
 import urllib.error
 import urllib.parse
@@ -165,6 +168,413 @@ def github_search(known_repos, excluded_repos, previous):
     return results, errors
 
 
+# ---------------------------------------------------------------- X via Keenable
+# Keenable is a web search index, not the X API. `site:x.com` queries return public X posts with snippets.
+KEENABLE = "https://api.keenable.ai/v1/search/public"
+X_QUERIES = [
+    'site:x.com "Grok 5" game',
+    "site:x.com Grok5 game",
+    "site:x.com grok-5 game",
+    'site:x.com 游戏 "Grok 5"',
+    'site:x.com "Grok 5" built game playable',
+    'site:x.com "Grok 5" gamedev',
+    'site:x.com "Grok 5" three.js game',
+    'site:x.com "made with Grok 5" game',
+    'site:x.com "Grok 5" browser game',
+    'site:x.com "用 Grok 5" 游戏',
+    'site:x.com "Grok 5" roguelite',
+    'site:x.com "Grok 5 Beta" iPhone game',
+]
+X_STATUS = re.compile(r"https?://(?:www\.)?(?:x|twitter)\.com/([A-Za-z0-9_]{1,20})/status/(\d+)")
+# The post says someone made or built something.
+MADE = re.compile(
+    r"\b(built|build|made|make|making|created|remake|remade|rebuild|rebuilt|recreate[d]?|port(?:ed)?|asked grok 5 to|one prompt)\b"
+    r"|做|制作|重建|复刻|搓|移植|生成|开发",
+    re.I,
+)
+# ... and that something is a game.
+GAME_X = re.compile(
+    r"\b(game|games|gameplay|playable|roguelite|roguelike|shooter|racer|racing game|rpg|platformer|kart|deckbuilder)\b|游戏",
+    re.I,
+)
+# Posts that only talk about plans, access, benchmarks or news are not games.
+NOT_A_GAME = re.compile(
+    r"\b(give me access|can you give|i will build|will be insane|looking forward|how can make|prediction)\b|申请入口",
+    re.I,
+)
+# Launch news and access/pricing posts mention games only as a capability.
+NEWS_OR_ACCESS = re.compile(
+    r"开测|申请直链|request beta|提交排队|标价|每百万|定价|api 标价|等待审批|能去申",
+    re.I,
+)
+# Real-time 3D scene demos are not games.
+SCENE_DEMO = re.compile(
+    r"渲染场景|3D 实时渲染|图形能力验证|实时 3D 场景|3d scenes?\b|scene demo",
+    re.I,
+)
+# Phrases that identify a game already in data/curated.json, including reposts and translations.
+DISTINCTIVE_WORDS = {
+    "barrage", "battalion", "cinderwake", "payback", "ultora", "sfracing", "manhattan", "detour",
+    "thaleia", "pillguys", "farty", "gibber", "sunchaser", "lastlap30", "starman", "chomp",
+    "dannylimanseta", "hopedj", "hsprafrique", "parkersmith", "ramensnipez", "tetsuoai", "uiuc",
+    "potetos", "dune2v", "xqc", "skate", "diablo", "francisco",
+}
+PROMO = re.compile(r"soundtrack|soundverse|配乐", re.I)
+
+KNOWN_GAME_PHRASES = [
+    ("Ultora", r"dark fantasy deckbuilder|deckbuilder in godot"),
+    ("Grand Detour", r"brazilian coast|巴西海岸"),
+    ("SF Racing", r"san francisco|旧金山|sf-racing|sfracing|racing through san francisco"),
+    ("The Manhattan Project", r"manhattan|曼哈顿"),
+    ("Grand Detour", r"grand detour|grand-detour|coastal landscapes to dynamic weather"),
+    ("Payback", r"max payne"),
+    ("Cinderwake", r"diablo[- ]like game[^.]{0,80}watching|watching publicly available gameplay videos"),
+    ("Skate 3 风格滑板游戏", r"skate 3"),
+    ("Kill the Sky", r"kill[- ]the[- ]sky"),
+    ("Grok AAA Experiments", r"grok aaa|aaa experiments|poteto"),
+    ("Ultora", r"\bultora\b"),
+    ("Don't Move", r"don'?t move"),
+    ("Pill Guys", r"pill guys"),
+    ("Farty Bird", r"farty bird"),
+    ("The Jinx of Gibber Isle", r"gibber isle"),
+    ("Cinderwake", r"cinderwake"),
+    ("Barrage Battalion", r"barrage battalion"),
+    ("Toy Car", r"grok-5-toy-car"),
+    ("The Lyre of Thaleia", r"thaleia"),
+    ("Chomp Kart", r"chomp kart"),
+]
+# Words too common to identify a game.
+STOP = set("""grok game games with built make made this that from using play here https http the and for its into about just your have"
+    " been they them their were what when will would could should more most some only also than then very really like after"
+    " before while where which there these those over under each every other such even much many still first time video"
+    " status photo beta model models agents agent session code three threejs playable browser full entire own one prompt"
+    " style inspired based all new now out post posts thread demo demos world worlds scene scenes 游戏""".split())
+
+
+def post_json(url, payload, headers, timeout=40):
+    req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers=headers, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, json.loads(r.read().decode("utf-8", "ignore"))
+    except urllib.error.HTTPError as e:
+        return e.code, None
+    except Exception:
+        return 0, None
+
+
+def tokens(text):
+    return {t for t in re.findall(r"[a-z0-9][a-z0-9.'-]*[a-z0-9]|[a-z0-9]", (text or "").lower()) if len(t) > 2 and t not in STOP}
+
+
+def known_x_index(entries, excluded):
+    ids, handles, words = set(), set(), set()
+    for e in entries:
+        for s in e.get("sources", []):
+            m = X_STATUS.search(s.get("url", ""))
+            if m:
+                ids.add(m.group(2))
+                handles.add(m.group(1).lower())
+        words |= tokens(e.get("name", ""))
+        for u in [e.get("play_url")] + e.get("aliases", []):
+            if u:
+                host = re.sub(r"^https?://", "", u).split("/")[0].lower()
+                words |= {p for p in re.split(r"[.\-]", host) if len(p) > 3 and p not in STOP and p not in ("www", "com", "vercel", "github", "apps", "pages", "dev")}
+    for x in excluded:
+        m = X_STATUS.search(x.get("url", ""))
+        if m:
+            ids.add(m.group(2))
+    return ids, handles, words
+
+
+def x_reject_reason(text, published, known_words):
+    """Why a post is not a new Grok 5 game, or None if it looks like one."""
+    if published and published < "2026-12-30":
+        return "早于 Grok 5 beta 发布"
+    if not GROK5.search(text):
+        return "没有提到 Grok 5"
+    if SCENE_DEMO.search(text):
+        return "是 3D 场景演示，不是游戏"
+    if not GAME_X.search(text):
+        return "不是游戏"
+    if not MADE.search(text):
+        return "没有说做出了游戏"
+    if NOT_A_GAME.search(text):
+        return "只是计划、申请或评论"
+    if NEWS_OR_ACCESS.search(text):
+        return "发布新闻或申请说明，不是具体游戏"
+    if PROMO.search(text):
+        return "配乐或推广帖，不是具体游戏"
+    for name, pat in KNOWN_GAME_PHRASES:
+        if re.search(pat, text, re.I):
+            return "与已收录条目重复（" + name + "）"
+    # Only distinctive identifiers count; generic words such as "three.js" or "racing" do not.
+    overlap = tokens(text) & (known_words & DISTINCTIVE_WORDS)
+    if overlap:
+        return "与已收录条目重复（" + ", ".join(sorted(overlap)[:4]) + "）"
+    return None
+
+
+FX_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
+STATUS_ANY = re.compile(r"(?:x|twitter)\.com/(?:[A-Za-z0-9_]{1,20}|i)/status/(\d+)")
+
+
+def fx_tweet(handle, sid):
+    """Public post data from the fxtwitter API (media, quoted post, linked posts). None on failure."""
+    st, _, body = fetch("https://api.fxtwitter.com/" + handle + "/status/" + sid, headers={"User-Agent": FX_UA, "Accept": "application/json"})
+    if st != 200:
+        return None
+    try:
+        return json.loads(body).get("tweet")
+    except Exception:
+        return None
+
+
+def tweet_media(t):
+    out = []
+    for m in ((t or {}).get("media") or {}).get("all") or []:
+        out.append({"type": m.get("type"), "url": m.get("url"), "thumb": m.get("thumbnail_url"), "duration": m.get("duration")})
+    return out
+
+
+def media_key(m):
+    u = m.get("thumb") or m.get("url") or ""
+    mm = re.search(r"/(?:amplify_video_thumb|ext_tw_video_thumb|tweet_video_thumb)/(\d+)/", u)
+    if mm:
+        return "v" + mm.group(1)
+    mm = re.search(r"/media/([^?.]+)", u)
+    return "p" + mm.group(1) if mm else u
+
+
+def known_media_keys(entries):
+    """Media of the X posts behind curated entries, so reposts of the same video are recognized."""
+    keys = {}
+    for e in entries:
+        for src in e.get("sources", []):
+            m = X_STATUS.search(src.get("url", ""))
+            if not m:
+                continue
+            t = fx_tweet(m.group(1), m.group(2))
+            if not t:
+                continue
+            for md in tweet_media(t) + tweet_media(t.get("quote")):
+                keys.setdefault(media_key(md), e["name"])
+    return keys
+
+
+def x_resolve_post(item, known_ids, known_media):
+    """Check the full post. Returns a skip reason, or None. Also records author and media on the item."""
+    t = fx_tweet(item["handle"], item["status_id"])
+    if not t:
+        return None
+    author = (t.get("author") or {}).get("screen_name") or item["handle"]
+    item["author"] = author
+    text = t.get("text") or ""
+    refs = set(STATUS_ANY.findall(text))
+    q = t.get("quote") or {}
+    if q.get("id"):
+        refs.add(str(q["id"]))
+    refs.discard(item["status_id"])
+    hit = refs & known_ids
+    if hit:
+        return "转发或引用了已收录帖子 " + sorted(hit)[0]
+    media = tweet_media(t) or tweet_media(q)
+    for md in media:
+        k = media_key(md)
+        if k in known_media:
+            return "视频或图片与已收录条目相同（" + known_media[k] + "）"
+    full = text + " " + (q.get("text") or "")
+    if full.strip():
+        reason = x_reject_reason(full + " grok 5 game built", item.get("published") or "", set())
+        if reason and reason.startswith("与已收录条目重复"):
+            return reason
+    if media:
+        item["media"] = media[0]
+    return None
+
+
+def x_search_keenable(entries, excluded, previous):
+    """Return (items, status, skipped). Previous items are kept unless they are now recognized as duplicates or non-games."""
+    prev_items = list(previous or [])
+    known_ids, _, known_words = known_x_index(entries, excluded)
+    known_media = known_media_keys(entries)
+    # Generic words that appear in curated names or hosts but do not identify a game.
+    known_words -= {"project", "engine", "labs", "last", "car", "don't", "dont", "move", "world", "open", "style", "kart"}
+    ok, errors, hits = 0, [], {}
+    for q in X_QUERIES:
+        st, data = post_json(
+            KEENABLE,
+            {"query": q, "max_results": 20},
+            {"X-Keenable-Title": "grok5-games-collector", "Content-Type": "application/json", "User-Agent": UA},
+        )
+        if st != 200 or not isinstance(data, dict):
+            errors.append(q + ": HTTP " + str(st))
+            continue
+        ok += 1
+        for r in data.get("results", []):
+            m = X_STATUS.search(r.get("url") or "")
+            if not m:
+                continue
+            sid = m.group(2)
+            if sid not in hits:
+                hits[sid] = {"handle": m.group(1), "result": r, "queries": []}
+            hits[sid]["queries"].append(q)
+    status = {"ok_queries": ok, "total_queries": len(X_QUERIES), "errors": errors, "candidates": len(hits),
+              "checked_at": now_beijing().strftime("%Y-%m-%d %H:%M")}
+    skipped = []
+    kept = []
+    for p in prev_items:
+        text = p.get("snippet") or ""
+        reason = None
+        if p["status_id"] in known_ids:
+            reason = "已在人工核对清单中"
+        elif text:
+            reason = x_reject_reason(text, p.get("published") or "", known_words)
+        if reason:
+            skipped.append((p["status_id"], p["handle"], "移除之前的结果：" + reason))
+        else:
+            kept.append(p)
+    if ok == 0:
+        status["failed"] = True
+        status["skipped"] = len(skipped)
+        return kept, status, skipped
+    seen_ids = set(known_ids) | {p["status_id"] for p in kept}
+    added = []
+    for sid, h in sorted(hits.items(), key=lambda kv: kv[1]["result"].get("published_at") or ""):
+        if sid in seen_ids:
+            continue
+        r = h["result"]
+        text = (r.get("snippet") or "") + " " + (r.get("title") or "")
+        published = (r.get("published_at") or "")[:10]
+        reason = x_reject_reason(text, published, known_words)
+        if reason:
+            skipped.append((sid, h["handle"], reason))
+            continue
+        snippet = re.sub(r"\s+", " ", r.get("snippet") or "").strip()
+        added.append({
+            "status_id": sid,
+            "handle": h["handle"],
+            "url": "https://x.com/" + h["handle"] + "/status/" + sid,
+            "published": published,
+            "snippet": snippet[:400],
+            "queries": sorted(set(h["queries"])),
+            "first_seen": now_beijing().strftime("%Y-%m-%d"),
+        })
+        seen_ids.add(sid)
+    resolved = []
+    for item in kept + added:
+        verdict = x_resolve_post(item, known_ids, known_media)
+        if verdict:
+            skipped.append((item["status_id"], item["handle"], verdict))
+            continue
+        resolved.append(item)
+    status["skipped"] = len(skipped)
+    return resolved, status, skipped
+
+
+
+# ---------------------------------------------------------------- previews
+MEDIA = os.path.join(ROOT, "data", "media.json")
+PREVIEW_DIR = os.path.join(ROOT, "assets", "previews")
+
+
+def load_media():
+    return load_json(MEDIA, {})
+
+
+def _download_bytes(url, limit=25_000_000):
+    req = urllib.request.Request(url, headers={"User-Agent": FX_UA})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return r.read(limit)
+    except Exception:
+        return None
+
+
+def _brightness(path):
+    try:
+        from PIL import Image, ImageStat
+    except Exception:
+        return None
+    try:
+        im = Image.open(path).convert("L")
+        return ImageStat.Stat(im).mean[0]
+    except Exception:
+        return 0
+
+
+def _save_preview(src_path, dst_path):
+    """Resize to at most 960px wide and save as JPEG. Falls back to copying if Pillow is missing."""
+    try:
+        from PIL import Image
+    except Exception:
+        shutil.copy(src_path, dst_path)
+        return os.path.exists(dst_path)
+    try:
+        im = Image.open(src_path)
+        im.seek(0)
+        im = im.convert("RGB")
+        if im.width > 960:
+            im = im.resize((960, round(im.height * 960 / im.width)), Image.LANCZOS)
+        im.save(dst_path, quality=84, optimize=True)
+        return True
+    except Exception:
+        return False
+
+
+def make_x_preview(item):
+    """Save a preview image for a newly found X post under assets/previews. Returns the relative path or None."""
+    media = item.get("media")
+    if not media:
+        t = fx_tweet(item["handle"], item["status_id"])
+        ms = tweet_media(t) or tweet_media((t or {}).get("quote"))
+        media = ms[0] if ms else None
+    if not media:
+        return None
+    os.makedirs(PREVIEW_DIR, exist_ok=True)
+    rel = "assets/previews/x-" + item["status_id"] + ".jpg"
+    dst = os.path.join(ROOT, rel)
+    with tempfile.TemporaryDirectory() as tmp:
+        if media.get("type") == "video" and media.get("url") and shutil.which("ffmpeg"):
+            dur = media.get("duration") or 20
+            for frac in (0.3, 0.5, 0.15):
+                frame = os.path.join(tmp, "frame.jpg")
+                try:
+                    subprocess.run(
+                        ["ffmpeg", "-loglevel", "error", "-y", "-ss", str(max(1, dur * frac)), "-i", media["url"],
+                         "-frames:v", "1", "-vf", "scale=960:-1", frame],
+                        timeout=120, check=False,
+                    )
+                except Exception:
+                    continue
+                if os.path.exists(frame) and (_brightness(frame) or 0) > 18 and _save_preview(frame, dst):
+                    item["preview"] = {"file": rel, "kind": "video", "link": item["url"], "source": "X 原帖视频截图"}
+                    return rel
+        thumb = media.get("thumb") or (media.get("url") if media.get("type") == "photo" else None)
+        if thumb:
+            data = _download_bytes(thumb)
+            if data:
+                raw = os.path.join(tmp, "thumb")
+                with open(raw, "wb") as f:
+                    f.write(data)
+                if (_brightness(raw) or 0) > 18 and _save_preview(raw, dst):
+                    kind = "video" if media.get("type") == "video" else "image"
+                    item["preview"] = {"file": rel, "kind": kind, "link": item["url"],
+                                       "source": "X 原帖视频封面" if kind == "video" else "X 原帖图片"}
+                    return rel
+    return None
+
+
+def preview_cell(p):
+    if not p or not os.path.exists(os.path.join(ROOT, p["file"])):
+        return "—"
+    img = '<img src="' + p["file"] + '" width="240" alt="预览">'
+    if p.get("link"):
+        img = '<a href="' + p["link"] + '">' + img + "</a>"
+    if p.get("kind") == "video":
+        img += "<br>视频截图"
+    return img
+
+
 # ---------------------------------------------------------------- official page
 def official_page():
     st, _, body = fetch(OFFICIAL)
@@ -234,7 +644,8 @@ def cell(s):
     return (s or "").replace("|", "\\|").replace("\n", " ")
 
 
-def render(data):
+def render(data, media=None):
+    media = media or {}
     entries = data["entries"]
     auto = data["github_discovered"]
     n_games = len([e for e in entries if e["kind"] == "game"])
@@ -245,8 +656,13 @@ def render(data):
     L.append("")
     L.append("- 人工核对的条目：**" + str(len(entries)) + "** 条，其中游戏 **" + str(n_games) + "** 款，其余是可游玩的 3D 世界、场景演示和合集")
     L.append("- GitHub 每日自动发现的仓库：**" + str(len(auto)) + "** 个")
+    L.append("- 每日通过 Keenable 在 X 上自动发现的帖子：**" + str(len(data.get("x_discovered", []))) + "** 条")
     L.append("- 最近更新：" + data["updated_at"] + "（北京时间）")
     L.append("- 首次收集：" + data["collected_at"] + "（北京时间）")
+    L.append("")
+    n_prev = sum(1 for e in entries if (media.get(e["id"]) or {}).get("file") and os.path.exists(os.path.join(ROOT, media[e["id"]]["file"])))
+    n_prev += sum(1 for x in data.get("x_discovered", []) if (x.get("preview") or {}).get("file") and os.path.exists(os.path.join(ROOT, x["preview"]["file"])))
+    L.append("预览图：下面的表格里有 **" + str(n_prev) + "** 条带图片或视频截图，点图片可以打开游戏页面或原帖。标注「视频截图」的是原帖视频里的一帧，GitHub 不能直接播放外部视频，点图可以去原帖看视频。")
     L.append("")
     L.append("> 「Grok 5 游戏」在这些来源里基本都指**用 Grok 5 做出来的游戏**，包括官方演示和网友作品，不是以 Grok 5 为题材的游戏。每条都附上来源链接；只在汇总帖里出现、页面本身没有注明模型的条目，会在说明里写清楚。")
     L.append("")
@@ -256,15 +672,36 @@ def render(data):
             continue
         L.append("## " + title)
         L.append("")
-        L.append("| 名称 | 简介 | 试玩 | 代码仓库 | 来源 |")
-        L.append("|---|---|---|---|---|")
+        L.append("| 预览 | 名称 | 简介 | 试玩 | 代码仓库 | 来源 |")
+        L.append("|---|---|---|---|---|---|")
         for e in rows:
             repo = e.get("repo_url")
             L.append(
-                "| " + cell(e["name"]) + " | " + cell(e["summary"]) + " | " + link(e.get("play_url"), "打开") + " | "
+                "| " + preview_cell(media.get(e["id"])) + " | " + cell(e["name"]) + " | " + cell(e["summary"]) + " | " + link(e.get("play_url"), "打开") + " | "
                 + link(repo, repo.replace("https://github.com/", "") if repo else None) + " | " + sources_md(e["sources"]) + " |"
             )
         L.append("")
+    xs = data.get("x_discovered", [])
+    L.append("## X 每日自动发现（经 Keenable 搜索）")
+    L.append("")
+    L.append("这些帖子由每日运行通过 Keenable 网页搜索（site:x.com）找到，按规则筛选为「用 Grok 5 做出的游戏」，并排除了与上面人工核对条目重复的帖子。简介摘自搜索结果摘要，未经人工核对，点开原帖可以确认。")
+    L.append("")
+    if xs:
+        L.append("| 预览 | 作者 | 日期 | 搜索摘要 | 原帖 | 首次发现 |")
+        L.append("|---|---|---|---|---|---|")
+        for x in xs:
+            L.append("| " + preview_cell(x.get("preview")) + " | @" + (x.get("author") or x["handle"]) + " | " + (x.get("published") or "—") + " | " + cell(x.get("snippet")) + " | " + link(x["url"], "查看") + " | " + x["first_seen"] + " |")
+    else:
+        L.append("目前没有发现上面清单之外的新帖子。")
+    st = data.get("x_search") or {}
+    if st:
+        L.append("")
+        if st.get("failed"):
+            L.append("最近一次 Keenable 搜索全部失败，这里保留的是之前的结果。")
+        else:
+            L.append("最近一次 Keenable 搜索：" + str(st.get("ok_queries")) + "/" + str(st.get("total_queries")) + " 个查询成功，检查了 " + str(st.get("candidates")) + " 条 X 帖子（" + str(st.get("checked_at")) + "，北京时间）。")
+    L.append("")
+
     L.append("## GitHub 每日自动发现")
     L.append("")
     if auto:
@@ -309,13 +746,14 @@ def render(data):
     L.append("")
     L.append("GitHub Actions 工作流 [update.yml](.github/workflows/update.yml) 每天北京时间 08:17 运行一次，也可以在 Actions 页面手动运行。每次运行会：")
     L.append("")
-    L.append("1. 读取 data/curated.json 里人工核对过的条目，其中包括 X 上的发现。")
+    L.append("1. 读取 data/curated.json 里人工核对过的条目，其中包括首次收集时在 X 上找到的游戏。")
     L.append("2. 用 GitHub 仓库搜索查找新出现的 Grok 5 游戏仓库，名称、描述或 README 同时提到 Grok 5 和游戏才会收录。")
     L.append("3. 读取 Grok 5 官方发布页，列出上面的试玩链接，并标出清单之外的新链接。")
     L.append("4. 逐个打开已知的可玩页面，记录是否能访问、页面标题，以及页面是否提到 Grok 5。")
-    L.append("5. 重新生成这份 README 和 data/games.json，有变化就提交；仓库简介（About）也会同步更新。")
+    L.append("5. 通过 Keenable 网页搜索 site:x.com，用多个关键词查找 X 上用 Grok 5 做游戏的帖子，筛掉与游戏无关或已收录的帖子，把新帖子加入上面的「X 每日自动发现」。Keenable 失败或被限流时只给出警告，保留之前的结果，继续使用其他来源。")
+    L.append("6. 重新生成这份 README 和 data/games.json，有变化就提交；仓库简介（About）也会尝试同步更新。")
     L.append("")
-    L.append("X 的搜索接口需要 API 令牌，所以 Action 不会直接搜索 X。另外，GitHub 默认的 GITHUB_TOKEN 没有修改仓库简介的权限；要让每日运行自动改简介，需要在仓库 Secrets 里添加 REPO_DESCRIPTION_TOKEN（对这个仓库有 Administration: write 权限的 fine-grained token）。X 上的新游戏需要补充到 data/curated.json，之后的每日运行会保留这些条目。")
+    L.append("Keenable 是公开网页的搜索索引，不是 X 官方接口，刚发布的帖子可能还没收录，摘要也可能不完整。另外，GitHub 默认的 GITHUB_TOKEN 没有修改仓库简介的权限；要让每日运行自动改简介，需要在仓库 Secrets 里添加 REPO_DESCRIPTION_TOKEN（对这个仓库有 Administration: write 权限的 fine-grained token）。X 上的新游戏需要补充到 data/curated.json，之后的每日运行会保留这些条目。")
     L.append("")
     L.append("本地运行：python3 scripts/update.py")
     L.append("")
@@ -361,6 +799,16 @@ def main():
         if gh_errors:
             print("some GitHub searches failed:", gh_errors)
 
+    x_items, x_status, x_skipped = x_search_keenable(entries, curated.get("excluded", []), prev.get("x_discovered", []))
+    if x_status.get("failed"):
+        print("::warning::Keenable X search failed for every query; keeping previously found X posts.", x_status.get("errors"))
+    elif x_status.get("errors"):
+        print("::warning::Some Keenable X queries failed:", x_status["errors"])
+    for sid, handle, reason in x_skipped:
+        print("x skip", sid, "@" + handle, reason)
+    prev_x = {p["status_id"] for p in prev.get("x_discovered", [])}
+    print("x_discovered:", len(x_items), "new this run:", len([x for x in x_items if x["status_id"] not in prev_x]))
+
     official = official_page()
     if not official["ok"] and prev.get("official_page", {}).get("ok"):
         official = prev["official_page"]
@@ -375,6 +823,8 @@ def main():
         "updated_at": now_beijing().strftime("%Y-%m-%d %H:%M"),
         "entries": entries,
         "github_discovered": auto,
+        "x_discovered": x_items,
+        "x_search": x_status,
         "official_page": official,
         "page_checks": pages,
         "excluded": curated.get("excluded", []),
@@ -383,7 +833,14 @@ def main():
     changed = stable(data) != stable(prev) if prev else True
     if not changed:
         data["updated_at"] = prev.get("updated_at", data["updated_at"])
-    readme = render(data)
+    media = load_media()
+    for x in x_items:
+        if not x.get("preview") or not os.path.exists(os.path.join(ROOT, x["preview"]["file"])):
+            try:
+                make_x_preview(x)
+            except Exception as ex:
+                print("preview failed for", x["status_id"], ex)
+    readme = render(data, media)
     old_readme = open(README, encoding="utf-8").read() if os.path.exists(README) else ""
     if readme != old_readme:
         with open(README, "w", encoding="utf-8") as f:

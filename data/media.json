@@ -1,0 +1,176 @@
+{
+  "sf-racing": {
+    "file": "assets/previews/sf-racing.jpg",
+    "kind": "image",
+    "link": "https://sfracing.app/",
+    "source": "Grok 5 官方发布页的 SF Racing 缩略图"
+  },
+  "manhattan-project": {
+    "file": "assets/previews/manhattan-project.jpg",
+    "kind": "image",
+    "link": "https://the-manhattan-project-grok.com/",
+    "source": "游戏页面的分享图"
+  },
+  "grand-detour": {
+    "file": "assets/previews/grand-detour.jpg",
+    "kind": "image",
+    "link": "https://grand-detour.vercel.app/",
+    "source": "游戏页面的分享图"
+  },
+  "aaa-experiments": {
+    "file": "assets/previews/aaa-experiments.jpg",
+    "kind": "image",
+    "link": "https://maple-pebble-kite.potetos.workers.dev/",
+    "source": "项目页面的场景拼图"
+  },
+  "ultora": {
+    "file": "assets/previews/ultora.jpg",
+    "kind": "image",
+    "link": "https://github.com/fatih/grok-5-gamedev",
+    "source": "仓库 README 里的游戏截图"
+  },
+  "barrage-battalion": {
+    "file": "assets/previews/barrage-battalion.gif",
+    "kind": "gif",
+    "link": "https://github.com/anishathalye/barrage-battalion",
+    "source": "仓库 README 里的游戏动图"
+  },
+  "dont-move": {
+    "file": "assets/previews/dont-move.jpg",
+    "kind": "video",
+    "link": "https://x.com/bebuu_ai/status/2138743262886396014",
+    "source": "X 原帖视频截图"
+  },
+  "payback": {
+    "file": "assets/previews/payback.jpg",
+    "kind": "video",
+    "link": "https://x.com/DannyLimanseta/status/2138811636408529049",
+    "source": "X 原帖视频截图"
+  },
+  "cinderwake": {
+    "file": "assets/previews/cinderwake.jpg",
+    "kind": "image",
+    "link": "https://sanctuary-fan-arpg.vercel.app/",
+    "source": "游戏页面的分享图"
+  },
+  "lyre-of-thaleia": {
+    "file": "assets/previews/lyre-of-thaleia.jpg",
+    "kind": "video",
+    "link": "https://x.com/nettofarah/status/2138756283415097752",
+    "source": "X 原帖视频截图"
+  },
+  "toy-car": {
+    "file": "assets/previews/toy-car.jpg",
+    "kind": "video",
+    "link": "https://x.com/notjazii/status/2138955308810879108",
+    "source": "X 原帖视频截图"
+  },
+  "pill-guys": {
+    "file": "assets/previews/pill-guys.jpg",
+    "kind": "image",
+    "link": "https://pillguys.fun/",
+    "source": "游戏页面的分享图"
+  },
+  "farty-bird": {
+    "file": "assets/previews/farty-bird.jpg",
+    "kind": "video",
+    "link": "https://x.com/GeoffreyHuntley/status/2138814303763640831",
+    "source": "X 原帖视频截图"
+  },
+  "gibber-isle": {
+    "file": "assets/previews/gibber-isle.jpg",
+    "kind": "video",
+    "link": "https://x.com/GeoffreyHuntley/status/2138816769129365847",
+    "source": "X 原帖视频截图"
+  },
+  "last-lap": {
+    "file": "assets/previews/last-lap.jpg",
+    "kind": "image",
+    "link": "https://lastlap30.vercel.app/",
+    "source": "游戏页面的分享图"
+  },
+  "dune-ii-skirmish": {
+    "file": "assets/previews/dune-ii-skirmish.jpg",
+    "kind": "image",
+    "link": "https://dune2v.fly.dev/",
+    "source": "游戏页面的菜单背景图"
+  },
+  "chomp-kart": {
+    "file": "assets/previews/chomp-kart.jpg",
+    "kind": "image",
+    "link": "https://x.com/FaucetStein/status/2138811556863312075",
+    "source": "X 原帖图片"
+  },
+  "xqc-winter-destruction": {
+    "file": "assets/previews/xqc-winter-destruction.jpg",
+    "kind": "video",
+    "link": "https://x.com/DalinHuang/status/2138849848463962297",
+    "source": "X 原帖视频截图"
+  },
+  "skate-style": {
+    "file": "assets/previews/skate-style.jpg",
+    "kind": "video",
+    "link": "https://x.com/teslaownersSV/status/2138898050076512701",
+    "source": "X 原帖视频截图"
+  },
+  "rotk-v": {
+    "file": "assets/previews/rotk-v.jpg",
+    "kind": "video",
+    "link": "https://x.com/wonkyumlee/status/2138774173371826484",
+    "source": "X 原帖视频截图"
+  },
+  "pokemon-open-world": {
+    "file": "assets/previews/pokemon-open-world.jpg",
+    "kind": "video",
+    "link": "https://x.com/ashen_one/status/2138860115940057401",
+    "source": "X 原帖视频截图"
+  },
+  "anime-video-to-game": {
+    "file": "assets/previews/anime-video-to-game.jpg",
+    "kind": "video",
+    "link": "https://x.com/ashen_one/status/2138874451101982776",
+    "source": "X 原帖视频截图"
+  },
+  "tetsuoai-diablo-ue": {
+    "file": "assets/previews/tetsuoai-diablo-ue.jpg",
+    "kind": "video",
+    "link": "https://x.com/tetsuoai/status/2138945421737398624",
+    "source": "X 原帖视频截图"
+  },
+  "hopedj-diablo": {
+    "file": "assets/previews/hopedj-diablo.jpg",
+    "kind": "video",
+    "link": "https://x.com/hopedj/status/2138761525234168249",
+    "source": "X 原帖视频截图"
+  },
+  "ramensnipez-diablo": {
+    "file": "assets/previews/ramensnipez-diablo.jpg",
+    "kind": "video",
+    "link": "https://x.com/RamenSnipez/status/2138914848516039165",
+    "source": "X 原帖视频截图"
+  },
+  "parkersmith-game": {
+    "file": "assets/previews/parkersmith-game.jpg",
+    "kind": "video",
+    "link": "https://x.com/parkersmith/status/2138738992590041482",
+    "source": "X 原帖视频截图"
+  },
+  "scifi-fps-arena": {
+    "file": "assets/previews/scifi-fps-arena.jpg",
+    "kind": "video",
+    "link": "https://x.com/0xmurasame/status/2138579055360225730",
+    "source": "X 原帖视频截图"
+  },
+  "air-combat": {
+    "file": "assets/previews/air-combat.jpg",
+    "kind": "video",
+    "link": "https://x.com/Liszt639/status/2138973764067144116",
+    "source": "X 原帖视频截图"
+  },
+  "hsprafrique-aaa": {
+    "file": "assets/previews/hsprafrique-aaa.jpg",
+    "kind": "video",
+    "link": "https://x.com/hsprafrique/status/2138876144242049123",
+    "source": "X 原帖视频截图"
+  }
+}
