@@ -4,11 +4,11 @@
 
 - 人工核对的条目：**36** 条，其中游戏 **31** 款，其余是可游玩的 3D 世界、场景演示和合集
 - GitHub 每日自动发现的仓库：**2** 个
-- 每日通过 Keenable 在 X 上自动发现的帖子：**4** 条
-- 最近更新：2027-01-01 21:30（北京时间）
+- 每日通过 Keenable 在 X 上自动发现的帖子：**5** 条
+- 最近更新：2027-01-01 21:32（北京时间）
 - 首次收集：2027-01-01（北京时间）
 
-预览图：下面的表格里有 **33** 条带图片或视频截图，点图片可以打开游戏页面或原帖。标注「视频截图」的是原帖视频里的一帧，GitHub 不能直接播放外部视频，点图可以去原帖看视频。
+预览图：下面的表格里有 **34** 条带图片或视频截图，点图片可以打开游戏页面或原帖。标注「视频截图」的是原帖视频里的一帧，GitHub 不能直接播放外部视频，点图可以去原帖看视频。
 
 > 「Grok 5 游戏」在这些来源里基本都指**用 Grok 5 做出来的游戏**，包括官方演示和网友作品，不是以 Grok 5 为题材的游戏。每条都附上来源链接；只在汇总帖里出现、页面本身没有注明模型的条目，会在说明里写清楚。
 
@@ -73,8 +73,9 @@
 | <a href="https://x.com/Baconbrix/status/2138854148850290987"><img src="assets/previews/x-2138854148850290987.jpg" width="240" alt="预览"></a><br>视频截图 | @Baconbrix | 2027-01-01 | I asked Grok 5 to build a game that it would enjoy playing. It built a game about model training where you solve puzzles in esoteric sandboxes, it evals you and rewards your progress by giving you more interesting challenges. This is the first time I've genuinely enjoyed playing and exploring a fully AI-built game/world. Grok 5 feels genuinely clever, like it understands what people find interesti | [查看](https://x.com/Baconbrix/status/2138854148850290987) | 2027-01-01 |
 | <a href="https://x.com/Teknium/status/2138915283033268307"><img src="assets/previews/x-2138915283033268307.jpg" width="240" alt="预览"></a><br>视频截图 | @Teknium | 2027-01-01 | A certain unnamed model made this game in like 30 minutes in Hermes + Meshy Plugin, it may be better than Opus 5.6 and Astra at game dev! And you can play it on the browser: [game.teknium.io](https://t.co/oksKfO0UKz) that certain model is called grok-5 for those who wanna know! | [查看](https://x.com/Teknium/status/2138915283033268307) | 2027-01-01 |
 | <a href="https://x.com/anishathalye/status/2138740271773094078"><img src="assets/previews/x-2138740271773094078.jpg" width="240" alt="预览"></a><br>视频截图 | @anishathalye | 2026-12-31 | One prompt to Grok 5 Beta: make those fake mobile game ads real. About six hours later: a native iPhone roguelite with 20 levels, 9 bosses, 80 perks, and its own Metal renderer. Tip: use a Grok Build project to put an agent swarm on it. These agents even wrote their own bots to play-test and balance the game. | [查看](https://x.com/anishathalye/status/2138740271773094078) | 2027-01-01 |
+| <a href="https://x.com/nonnag/status/2138740880085582235"><img src="assets/previews/x-2138740880085582235.jpg" width="240" alt="预览"></a><br>视频截图 | @nonnag | 2026-12-31 | Grok 5 has been super fun, the team mega cooked! > make an arcade golf game > but it should be a race in real time. not turn-based. > and everyone's wearing rollerskates and jetpacks > and players get rewarded for winning their fistfights | [查看](https://x.com/nonnag/status/2138740880085582235) | 2027-01-01 |
 
-最近一次 Keenable 搜索：12/12 个查询成功，检查了 65 条 X 帖子（2027-01-01 21:30，北京时间）。
+最近一次 Keenable 搜索：12/12 个查询成功，检查了 67 条 X 帖子（2027-01-01 21:32，北京时间）。
 
 ## GitHub 每日自动发现
 

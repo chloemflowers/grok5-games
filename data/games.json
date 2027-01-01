@@ -1,6 +1,6 @@
 {
   "collected_at": "2027-01-01",
-  "updated_at": "2027-01-01 21:30",
+  "updated_at": "2027-01-01 21:32",
   "entries": [
     {
       "id": "sf-racing",
@@ -883,15 +883,39 @@
         "link": "https://x.com/anishathalye/status/2138740271773094078",
         "source": "X 原帖视频截图"
       }
+    },
+    {
+      "status_id": "2138740880085582235",
+      "handle": "nonnag",
+      "url": "https://x.com/nonnag/status/2138740880085582235",
+      "published": "2026-12-31",
+      "snippet": "Grok 5 has been super fun, the team mega cooked! > make an arcade golf game > but it should be a race in real time. not turn-based. > and everyone's wearing rollerskates and jetpacks > and players get rewarded for winning their fistfights",
+      "queries": [
+        "site:x.com \"Grok 5\" roguelite"
+      ],
+      "first_seen": "2027-01-01",
+      "author": "nonnag",
+      "media": {
+        "type": "video",
+        "url": "https://video.twimg.com/amplify_video/2138739952104210432/vid/avc1/1920x810/S8mXONlhaM9lc15D.mp4?tag=29",
+        "thumb": "https://pbs.twimg.com/amplify_video_thumb/2138739952104210432/img/Xh83_IGVc3gpTPIU.jpg",
+        "duration": 21.566
+      },
+      "preview": {
+        "file": "assets/previews/x-2138740880085582235.jpg",
+        "kind": "video",
+        "link": "https://x.com/nonnag/status/2138740880085582235",
+        "source": "X 原帖视频封面"
+      }
     }
   ],
   "x_search": {
     "ok_queries": 12,
     "total_queries": 12,
     "errors": [],
-    "candidates": 65,
-    "checked_at": "2027-01-01 21:30",
-    "skipped": 51
+    "candidates": 67,
+    "checked_at": "2027-01-01 21:32",
+    "skipped": 52
   },
   "official_page": {
     "ok": true,
