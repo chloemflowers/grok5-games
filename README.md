@@ -1,14 +1,16 @@
 # Grok 5 游戏收集
 
-收集用 Grok 5（2026 年 12 月 31 日开放 beta）制作的游戏、可游玩的 3D 世界和相关开源仓库。来源包括 X 上的公开帖子、GitHub 仓库、Grok 5 官方发布页和各个可玩页面。
+NorGamer：[https://norgamer.com/](https://norgamer.com/)
+
+收集用 Grok 5（2026 年 12 月 31 日开放 beta）制作的游戏、可游玩的 3D 世界和相关开源仓库。来源包括 X 上的公开帖子、GitHub 仓库、Grok 5 官方发布页、各个可玩页面，以及 LINUX DO 上的相关讨论。
 
 - 人工核对的条目：**36** 条，其中游戏 **31** 款，其余是可游玩的 3D 世界、场景演示和合集
 - GitHub 每日自动发现的仓库：**2** 个
-- 每日通过 Keenable 在 X 上自动发现的帖子：**5** 条
-- 最近更新：2027-01-01 21:32（北京时间）
+- 每日通过 Keenable 在 X 上自动发现的帖子：**6** 条
+- 最近更新：2027-01-01 21:37（北京时间）
 - 首次收集：2027-01-01（北京时间）
 
-预览图：下面的表格里有 **34** 条带图片或视频截图，点图片可以打开游戏页面或原帖。标注「视频截图」的是原帖视频里的一帧，GitHub 不能直接播放外部视频，点图可以去原帖看视频。
+预览图：下面的表格里有 **35** 条带图片或视频截图，点图片可以打开游戏页面或原帖。标注「视频截图」的是原帖视频里的一帧，GitHub 不能直接播放外部视频，点图可以去原帖看视频。
 
 > 「Grok 5 游戏」在这些来源里基本都指**用 Grok 5 做出来的游戏**，包括官方演示和网友作品，不是以 Grok 5 为题材的游戏。每条都附上来源链接；只在汇总帖里出现、页面本身没有注明模型的条目，会在说明里写清楚。
 
@@ -74,8 +76,9 @@
 | <a href="https://x.com/Teknium/status/2138915283033268307"><img src="assets/previews/x-2138915283033268307.jpg" width="240" alt="预览"></a><br>视频截图 | @Teknium | 2027-01-01 | A certain unnamed model made this game in like 30 minutes in Hermes + Meshy Plugin, it may be better than Opus 5.6 and Astra at game dev! And you can play it on the browser: [game.teknium.io](https://t.co/oksKfO0UKz) that certain model is called grok-5 for those who wanna know! | [查看](https://x.com/Teknium/status/2138915283033268307) | 2027-01-01 |
 | <a href="https://x.com/anishathalye/status/2138740271773094078"><img src="assets/previews/x-2138740271773094078.jpg" width="240" alt="预览"></a><br>视频截图 | @anishathalye | 2026-12-31 | One prompt to Grok 5 Beta: make those fake mobile game ads real. About six hours later: a native iPhone roguelite with 20 levels, 9 bosses, 80 perks, and its own Metal renderer. Tip: use a Grok Build project to put an agent swarm on it. These agents even wrote their own bots to play-test and balance the game. | [查看](https://x.com/anishathalye/status/2138740271773094078) | 2027-01-01 |
 | <a href="https://x.com/nonnag/status/2138740880085582235"><img src="assets/previews/x-2138740880085582235.jpg" width="240" alt="预览"></a><br>视频截图 | @nonnag | 2026-12-31 | Grok 5 has been super fun, the team mega cooked! > make an arcade golf game > but it should be a race in real time. not turn-based. > and everyone's wearing rollerskates and jetpacks > and players get rewarded for winning their fistfights | [查看](https://x.com/nonnag/status/2138740880085582235) | 2027-01-01 |
+| <a href="https://x.com/Grummz/status/2138811553776586907"><img src="assets/previews/x-2138811553776586907.jpg" width="240" alt="预览"></a><br>视频截图 | @Grummz | 2027-01-01 | # Grummz on X: "Grok 5 looks really good at 3d. No blender, just code, and a custom engine. I’ll say this, that even though I am making an open source engine, that the time for general engines will draw to a close quickly. We’re coming back to the days where a custom engine, designed for the game itself specifically, is going to be better than a general purpose solution. Faster and with unique fea | [查看](https://x.com/Grummz/status/2138811553776586907) | 2027-01-01 |
 
-最近一次 Keenable 搜索：12/12 个查询成功，检查了 67 条 X 帖子（2027-01-01 21:32，北京时间）。
+最近一次 Keenable 搜索：12/12 个查询成功，检查了 69 条 X 帖子（2027-01-01 21:37，北京时间）。
 
 ## GitHub 每日自动发现
 
@@ -114,6 +117,17 @@
 | Kill the Sky | [https://kill-the-sky.apps.grok.bot/](https://kill-the-sky.apps.grok.bot/) | 可访问 | Kill the Sky | 否 |
 | Where Is Starman? | [https://starman.apps.grok.bot/](https://starman.apps.grok.bot/) | 可访问 | Where Is Starman? · Tesla Roadster Tracker | 否 |
 | s045pd/awesome-grok5-videos | [https://skillbay.dev/ai-videos/grok-5](https://skillbay.dev/ai-videos/grok-5) | HTTP 404 | — | 否 |
+
+## LINUX DO 上的相关讨论
+
+这些是 LINUX DO 上讨论用 Grok 5 做游戏的帖子。它们补充的是社区讨论和已收录游戏的来源，没有发现清单之外、并且能确认是 Grok 5 做出来的新游戏。
+
+| 帖子 | 和游戏有关的内容 |
+|---|---|
+| [grok5好像有点强啊，xqc和土豆姐在连麦直播用grok5](https://linux.do/t/topic/3463381) | 讨论 xQc 和土豆姐连麦直播里用 Grok 5 做的游戏，回复里给出了 [Grand Detour](https://grand-detour.vercel.app/) 的试玩链接，并提到还有一个赛车游戏。 |
+| [纯业余Grok 5评价，来自XQC](https://linux.do/t/topic/3464941) | 看过 xQc 直播后的评价，认为 Grok 5 在游戏设计上做得不错。 |
+| [开特斯拉飞跃前车：Grok 5 造出旧金山赛道、1609 公里任你飙](https://linux.do/t/topic/3465125) | 转述 Grok 5 做出旧金山赛车场景的报道，对应已收录的 SF Racing。 |
+| [grok5 没人讨论吗](https://linux.do/t/topic/3463706) | 讨论帖里有人提到看 xQc 许愿做出来的游戏，觉得 Grok 5 在游戏效果上比 Grok 4.7 强很多。 |
 
 ## 查过但没有收录
 

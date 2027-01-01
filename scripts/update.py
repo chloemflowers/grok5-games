@@ -652,7 +652,9 @@ def render(data, media=None):
     L = []
     L.append("# Grok 5 游戏收集")
     L.append("")
-    L.append("收集用 Grok 5（2026 年 12 月 31 日开放 beta）制作的游戏、可游玩的 3D 世界和相关开源仓库。来源包括 X 上的公开帖子、GitHub 仓库、Grok 5 官方发布页和各个可玩页面。")
+    L.append("NorGamer：[https://norgamer.com/](https://norgamer.com/)")
+    L.append("")
+    L.append("收集用 Grok 5（2026 年 12 月 31 日开放 beta）制作的游戏、可游玩的 3D 世界和相关开源仓库。来源包括 X 上的公开帖子、GitHub 仓库、Grok 5 官方发布页、各个可玩页面，以及 LINUX DO 上的相关讨论。")
     L.append("")
     L.append("- 人工核对的条目：**" + str(len(entries)) + "** 条，其中游戏 **" + str(n_games) + "** 款，其余是可游玩的 3D 世界、场景演示和合集")
     L.append("- GitHub 每日自动发现的仓库：**" + str(len(auto)) + "** 个")
@@ -736,6 +738,17 @@ def render(data, media=None):
         status = "可访问" if p["reachable"] else "HTTP " + str(p["status"])
         L.append("| " + cell(name) + " | " + link(p["url"]) + " | " + status + " | " + (cell(p["title"]) or "—") + " | " + ("是" if p["mentions_grok5"] else "否") + " |")
     L.append("")
+    L.append("## LINUX DO 上的相关讨论")
+    L.append("")
+    L.append("这些是 LINUX DO 上讨论用 Grok 5 做游戏的帖子。它们补充的是社区讨论和已收录游戏的来源，没有发现清单之外、并且能确认是 Grok 5 做出来的新游戏。")
+    L.append("")
+    L.append("| 帖子 | 和游戏有关的内容 |")
+    L.append("|---|---|")
+    L.append("| [grok5好像有点强啊，xqc和土豆姐在连麦直播用grok5](https://linux.do/t/topic/3463381) | 讨论 xQc 和土豆姐连麦直播里用 Grok 5 做的游戏，回复里给出了 [Grand Detour](https://grand-detour.vercel.app/) 的试玩链接，并提到还有一个赛车游戏。 |")
+    L.append("| [纯业余Grok 5评价，来自XQC](https://linux.do/t/topic/3464941) | 看过 xQc 直播后的评价，认为 Grok 5 在游戏设计上做得不错。 |")
+    L.append("| [开特斯拉飞跃前车：Grok 5 造出旧金山赛道、1609 公里任你飙](https://linux.do/t/topic/3465125) | 转述 Grok 5 做出旧金山赛车场景的报道，对应已收录的 SF Racing。 |")
+    L.append("| [grok5 没人讨论吗](https://linux.do/t/topic/3463706) | 讨论帖里有人提到看 xQc 许愿做出来的游戏，觉得 Grok 5 在游戏效果上比 Grok 4.7 强很多。 |")
+    L.append("")
     if data.get("excluded"):
         L.append("## 查过但没有收录")
         L.append("")
@@ -764,9 +777,17 @@ def description_for(data):
     entries = data["entries"]
     n_games = len([e for e in entries if e["kind"] == "game"])
     n_auto = len(data["github_discovered"])
+    n_x = len(data.get("x_discovered") or [])
+    media = {}
+    media_path = os.path.join(ROOT, "data", "media.json")
+    if os.path.exists(media_path):
+        with open(media_path, encoding="utf-8") as f:
+            media = json.load(f)
+    n_prev = sum(1 for e in entries if (media.get(e["id"]) or {}).get("file") and os.path.exists(os.path.join(ROOT, media[e["id"]]["file"])))
+    n_prev += sum(1 for x in data.get("x_discovered", []) if (x.get("preview") or {}).get("file") and os.path.exists(os.path.join(ROOT, x["preview"]["file"])))
     d = (
-        "Grok 5 游戏收集：" + str(len(entries)) + " 条人工核对条目（" + str(n_games) + " 款游戏），GitHub 自动发现 " + str(n_auto) + " 个仓库。"
-        "来源：X、GitHub、官方发布页。每日自动更新，最近 " + data["updated_at"][:10]
+        "Grok 5 游戏收集：" + str(len(entries)) + " 条人工核对条目（" + str(n_games) + " 款游戏），GitHub 自动发现 " + str(n_auto) + " 个仓库，Keenable 在 X 上发现 " + str(n_x) + " 条游戏帖子，README 含 " + str(n_prev) + " 张预览图。"
+        "来源：X、GitHub、官方发布页、LINUX DO。NorGamer：https://norgamer.com/ 。每日自动更新，最近 " + data["updated_at"][:10]
     )
     return d[:350]
 

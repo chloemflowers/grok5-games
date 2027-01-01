@@ -1,6 +1,6 @@
 {
   "collected_at": "2027-01-01",
-  "updated_at": "2027-01-01 21:32",
+  "updated_at": "2027-01-01 21:37",
   "entries": [
     {
       "id": "sf-racing",
@@ -907,14 +907,38 @@
         "link": "https://x.com/nonnag/status/2138740880085582235",
         "source": "X 原帖视频封面"
       }
+    },
+    {
+      "status_id": "2138811553776586907",
+      "handle": "Grummz",
+      "url": "https://x.com/Grummz/status/2138811553776586907",
+      "published": "2027-01-01",
+      "snippet": "# Grummz on X: \"Grok 5 looks really good at 3d. No blender, just code, and a custom engine. I’ll say this, that even though I am making an open source engine, that the time for general engines will draw to a close quickly. We’re coming back to the days where a custom engine, designed for the game itself specifically, is going to be better than a general purpose solution. Faster and with unique fea",
+      "queries": [
+        "site:x.com \"Grok 5\" gamedev"
+      ],
+      "first_seen": "2027-01-01",
+      "author": "Grummz",
+      "media": {
+        "type": "video",
+        "url": "https://video.twimg.com/amplify_video/2138742660198174720/vid/avc1/3840x2160/9MXHjnZ6U2H2MtAO.mp4?tag=29",
+        "thumb": "https://pbs.twimg.com/amplify_video_thumb/2138742660198174720/img/OX1yLWx6Mpl8ldr1.jpg",
+        "duration": 30
+      },
+      "preview": {
+        "file": "assets/previews/x-2138811553776586907.jpg",
+        "kind": "video",
+        "link": "https://x.com/Grummz/status/2138811553776586907",
+        "source": "X 原帖视频截图"
+      }
     }
   ],
   "x_search": {
     "ok_queries": 12,
     "total_queries": 12,
     "errors": [],
-    "candidates": 67,
-    "checked_at": "2027-01-01 21:32",
+    "candidates": 69,
+    "checked_at": "2027-01-01 21:37",
     "skipped": 52
   },
   "official_page": {
