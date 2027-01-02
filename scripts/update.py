@@ -644,6 +644,64 @@ def cell(s):
     return (s or "").replace("|", "\\|").replace("\n", " ")
 
 
+
+def rewrite_play_links_to_norgamer(readme):
+    """Point play links at the matching NorGamer game page when one exists."""
+    import json as _json
+    from urllib.parse import urlparse, urlunparse, parse_qsl, urlencode
+    path = os.path.join(ROOT, "data", "norgamer-play-map.json")
+    if not os.path.exists(path):
+        return readme
+    mapping = _json.load(open(path, encoding="utf-8"))
+
+    def norm(u, drop_query=False, drop_play=False):
+        u = (u or "").strip().replace("&amp;", "&")
+        p = urlparse(u)
+        host = p.netloc.lower()
+        if host.startswith("www."):
+            host = host[4:]
+        path_ = p.path or "/"
+        if path_ != "/" and path_.endswith("/"):
+            path_ = path_[:-1]
+        if drop_play and path_.endswith("/play"):
+            path_ = path_[:-5] or "/"
+        if path_.endswith("/index.html"):
+            path_ = path_[:-11] or "/"
+        q = ""
+        if not drop_query and p.query:
+            qs = [(k, v) for k, v in parse_qsl(p.query, keep_blank_values=True) if k.lower() not in ("ref", "utm_source", "utm_medium", "utm_campaign")]
+            q = urlencode(qs)
+        return urlunparse(("https", host, path_, "", q, ""))
+
+    def lookup(u):
+        host = urlparse(u).netloc.lower()
+        if any(s in host for s in ("x.com", "twitter.com", "github.com", "linux.do", "norgamer.com")):
+            return None
+        for key in (norm(u), norm(u, True), norm(u, True, True)):
+            if key in mapping:
+                return mapping[key]
+        return None
+
+    def repl_md(m):
+        label, url = m.group(1), m.group(2)
+        if label.strip() in ("原帖", "查看", "来源") or label.startswith("原帖"):
+            return m.group(0)
+        slug = lookup(url)
+        if not slug:
+            return m.group(0)
+        return "[" + label + "](https://norgamer.com/zh/game/" + slug + ")"
+
+    def repl_href(m):
+        slug = lookup(m.group(2))
+        if not slug:
+            return m.group(0)
+        return m.group(1) + "https://norgamer.com/zh/game/" + slug + m.group(3)
+
+    readme = re.sub(r"\[([^\]]*)\]\((https?://[^)\s]+)\)", repl_md, readme)
+    readme = re.sub(r'(href=")(https?://[^"]+)(")', repl_href, readme)
+    return readme
+
+
 def render(data, media=None):
     media = media or {}
     entries = data["entries"]
@@ -862,6 +920,7 @@ def main():
             except Exception as ex:
                 print("preview failed for", x["status_id"], ex)
     readme = render(data, media)
+    readme = rewrite_play_links_to_norgamer(readme)
     old_readme = open(README, encoding="utf-8").read() if os.path.exists(README) else ""
     if readme != old_readme:
         with open(README, "w", encoding="utf-8") as f:
