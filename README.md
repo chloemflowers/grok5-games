@@ -7,7 +7,7 @@ NorGamer：[https://norgamer.com/](https://norgamer.com/)
 - 人工核对的条目：**36** 条，其中游戏 **31** 款，其余是可游玩的 3D 世界、场景演示和合集
 - GitHub 每日自动发现的仓库：**3** 个
 - 每日通过 Keenable 在 X 上自动发现的帖子：**9** 条
-- 最近更新：2027-01-02 12:49（北京时间）
+- 最近更新：2027-01-02 12:51（北京时间）
 - 首次收集：2027-01-01（北京时间）
 
 预览图：下面的表格里有 **38** 条带图片或视频截图，点图片可以打开游戏页面或原帖。标注「视频截图」的是原帖视频里的一帧，GitHub 不能直接播放外部视频，点图可以去原帖看视频。
@@ -81,7 +81,7 @@ NorGamer：[https://norgamer.com/](https://norgamer.com/)
 | <a href="https://x.com/_MaxBlade/status/2139032396557115703"><img src="assets/previews/x-2139032396557115703.jpg" width="240" alt="预览"></a><br>视频截图 | @_MaxBlade | 2027-01-01 | Grok 5 built this entire game in a couple hours. live on stream. zero game engine, in the browser, people in chat were getting over 300 fps on discrete graphics cards. i have no words 🤯 you can play the whole game here! Its literally a copy of COD's Hijacked map. AI is great at copying ideas but I have yet to see an original one. | [查看](https://x.com/_MaxBlade/status/2139032396557115703) | 2027-01-02 |
 | <a href="https://x.com/Baconbrix/status/2139160881464324235"><img src="assets/previews/x-2139160881464324235.jpg" width="240" alt="预览"></a><br>视频截图 | @Baconbrix | 2027-01-02 | Grok 5 built something I've never seen in any game before. In order to "escape the sandbox" you open a second browser window and move it around to get leave containment. It casually broke the fourth wall using obscure browser APIs. I feel like we've crossed a threshold with Grok where it can now build games that actually feel fun and interesting to play. | [查看](https://x.com/Baconbrix/status/2139160881464324235) | 2027-01-02 |
 
-最近一次 Keenable 搜索：12/12 个查询成功，检查了 97 条 X 帖子（2027-01-02 12:48，北京时间）。
+最近一次 Keenable 搜索：12/12 个查询成功，检查了 97 条 X 帖子（2027-01-02 12:51，北京时间）。
 
 ## GitHub 每日自动发现
 
