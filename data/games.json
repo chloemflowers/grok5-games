@@ -1,6 +1,6 @@
 {
   "collected_at": "2027-01-01",
-  "updated_at": "2027-01-02 12:51",
+  "updated_at": "2027-01-02 14:46",
   "entries": [
     {
       "id": "sf-racing",
@@ -773,6 +773,25 @@
       ]
     },
     {
+      "id": "gh-chaffink-blip-grok-vs-chatgpt-game",
+      "name": "chaffink-blip/grok-vs-chatgpt-game",
+      "category": "github-auto",
+      "kind": "repo",
+      "summary": "Setup for a live game between Grok and ChatGPT Astra via their APIs",
+      "play_url": null,
+      "repo_url": "https://github.com/chaffink-blip/grok-vs-chatgpt-game",
+      "stars": 0,
+      "repo_created": "2027-01-02",
+      "first_seen": "2027-01-02",
+      "sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/chaffink-blip/grok-vs-chatgpt-game",
+          "label": "chaffink-blip/grok-vs-chatgpt-game"
+        }
+      ]
+    },
+    {
       "id": "gh-jonnybeoulve-intergalactic-highway",
       "name": "JonnyBeoulve/Intergalactic-Highway",
       "category": "github-auto",
@@ -788,6 +807,25 @@
           "type": "github",
           "url": "https://github.com/JonnyBeoulve/Intergalactic-Highway",
           "label": "JonnyBeoulve/Intergalactic-Highway"
+        }
+      ]
+    },
+    {
+      "id": "gh-tracework1-grokboy",
+      "name": "Tracework1/grokboy",
+      "category": "github-auto",
+      "kind": "repo",
+      "summary": "A pocket console full of free browser games",
+      "play_url": "https://tracework1.github.io/grokboy/",
+      "repo_url": "https://github.com/Tracework1/grokboy",
+      "stars": 0,
+      "repo_created": "2027-01-02",
+      "first_seen": "2027-01-02",
+      "sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/Tracework1/grokboy",
+          "label": "Tracework1/grokboy"
         }
       ]
     }
@@ -1023,15 +1061,85 @@
         "link": "https://x.com/Baconbrix/status/2139160881464324235",
         "source": "X 原帖视频截图"
       }
+    },
+    {
+      "status_id": "2139069264355279357",
+      "handle": "TheSuranaverse",
+      "url": "https://x.com/TheSuranaverse/status/2139069264355279357",
+      "published": "2027-01-01",
+      "snippet": "Grok 5 is so insane. I'm begging everyone to please try it out! You don't even need to be a professional coder to build using it. Just provide it with the prompt and it will build it for you from scratch as per your request. Just look at all these games it built: first-person toy-car ride game through a real family home using Grok 5. About 2 hours later: a playable browser game. It cooked harder t",
+      "queries": [
+        "site:x.com \"Grok 5\" browser game",
+        "site:x.com \"Grok 5\" built game playable",
+        "site:x.com \"Grok 5\" game",
+        "site:x.com \"Grok 5\" gamedev",
+        "site:x.com \"Grok 5\" roguelite",
+        "site:x.com Grok5 game",
+        "site:x.com grok-5 game"
+      ],
+      "first_seen": "2027-01-02",
+      "author": "TheSuranaverse",
+      "media": {
+        "type": "video",
+        "url": "https://video.twimg.com/amplify_video/2139069228292747264/vid/avc1/1280x720/XwdvxPo43P297PKb.mp4?tag=29",
+        "thumb": "https://pbs.twimg.com/amplify_video_thumb/2139069228292747264/img/4ca1HWGJDeucuxbX.jpg",
+        "duration": 40
+      },
+      "preview": {
+        "file": "assets/previews/x-2139069264355279357.jpg",
+        "kind": "video",
+        "link": "https://x.com/TheSuranaverse/status/2139069264355279357",
+        "source": "X 原帖视频封面"
+      }
+    },
+    {
+      "status_id": "2139141983532622172",
+      "handle": "minchoi",
+      "url": "https://x.com/minchoi/status/2139141983532622172",
+      "published": "2027-01-01",
+      "snippet": "Ok Grok 5 is insane. People can't stop building games with it. 10 wild examples: 1. 3D-printable toys, each simulated for strength with Grok 5 2. Open-world Pokémon game playable in the browser with Grok 5 > Quoting @ashen_one · [2027-01-01](https://x.com/ashen_one/status/2138860115940057401) > > ashen 3. Cyberpunk game with city and music from scratch using Grok 5 4. Quake 3 remastered in the bro",
+      "queries": [
+        "site:x.com \"Grok 5\" built game playable",
+        "site:x.com \"Grok 5\" game",
+        "site:x.com Grok5 game",
+        "site:x.com grok-5 game",
+        "site:x.com 游戏 \"Grok 5\""
+      ],
+      "first_seen": "2027-01-02",
+      "author": "minchoi",
+      "media": {
+        "type": "video",
+        "url": "https://video.twimg.com/amplify_video/2139141892977651712/vid/avc1/1920x1080/rOcm0D6Iu0MOJTJj.mp4?tag=29",
+        "thumb": "https://pbs.twimg.com/amplify_video_thumb/2139141892977651712/img/JOqg77MGxxzbOnLj.jpg",
+        "duration": 33.7
+      },
+      "preview": {
+        "file": "assets/previews/x-2139141983532622172.jpg",
+        "kind": "video",
+        "link": "https://x.com/minchoi/status/2139141983532622172",
+        "source": "X 原帖视频封面"
+      }
+    },
+    {
+      "status_id": "2139181825520214332",
+      "handle": "gaoyy9",
+      "url": "https://x.com/gaoyy9/status/2139181825520214332",
+      "published": "2027-01-02",
+      "snippet": "看了下这两天 Grok 5 的风评，搓游戏这块是真的猛 有老哥用 Grok 5 花了 12 个小时搓了 10 个游戏 L 站也有个老哥，兴冲冲充了 200 刀，结果连 Grok 5 都没摸着 老马能不能先把第一关的难度调低点 🤣",
+      "queries": [
+        "site:x.com \"用 Grok 5\" 游戏"
+      ],
+      "first_seen": "2027-01-02",
+      "author": "gaoyy9"
     }
   ],
   "x_search": {
     "ok_queries": 12,
     "total_queries": 12,
     "errors": [],
-    "candidates": 97,
-    "checked_at": "2027-01-02 12:51",
-    "skipped": 82
+    "candidates": 96,
+    "checked_at": "2027-01-02 14:45",
+    "skipped": 80
   },
   "official_page": {
     "ok": true,
@@ -1217,6 +1325,14 @@
       "status": 200,
       "reachable": true,
       "title": "Grok 5 Use Cases: Games, 3D Scenes and Code Demos | Skillry",
+      "mentions_grok5": true,
+      "checked": "2027-01-02"
+    },
+    "gh-tracework1-grokboy": {
+      "url": "https://tracework1.github.io/grokboy/",
+      "status": 200,
+      "reachable": true,
+      "title": "GrokBoy Library",
       "mentions_grok5": true,
       "checked": "2027-01-02"
     }
