@@ -168,6 +168,91 @@ def github_search(known_repos, excluded_repos, previous):
     return results, errors
 
 
+# Repositories that hold a game already listed in data/curated.json.
+CURATED_GAME_REPOS = [
+    ("开放世界 Pokémon 风格游戏（ashen_one）", r"pokemon[-_ ]?legends[-_ ]?skyreach|skyreach[-_ ]?coop|^#\s*Pok[eé]mon Legends:\s*Skyreach"),
+]
+
+
+def curated_game_for_repo(full, readme):
+    title = "\n".join((readme or "").splitlines()[:40])
+    for name, pat in CURATED_GAME_REPOS:
+        if re.search(pat, full, re.I) or re.search(pat, title, re.I | re.M):
+            return name
+    return None
+
+
+def clean_github_discoveries(auto):
+    """Remove articles, profile pages, unrelated directories and copied repositories."""
+    kept = []
+    readmes = {}
+    for e in auto or []:
+        full = e["name"]
+        owner, _, name = full.partition("/")
+        if owner.lower() == name.lower():
+            print("github skip", full, "profile repository")
+            continue
+        readme = github_readme(full)
+        readmes[full.lower()] = readme
+        head = " ".join([full, e.get("summary") or ""])
+        if re.search(r"github\.com/(?:chloemflowers|xianyu110)/grok5-games(?![\w-])", readme, re.I):
+            print("github skip", full, "article about this collection")
+            continue
+        curated_dup = curated_game_for_repo(full, readme)
+        if curated_dup:
+            print("github skip", full, "repository of curated game", curated_dup)
+            continue
+        first_lines = [line for line in readme.splitlines() if line.strip()][:8]
+        # Remove standalone lists of links to news articles hosted elsewhere.
+        evidence_lines = []
+        for line in readme.splitlines():
+            if re.match(r"\s*[-*]\s+(?:\*\*)?\[[^\]]+\]\(https?://[^)]+/(?:articles?|news|blog)/[^)]+\)", line, re.I):
+                continue
+            evidence_lines.append(line)
+        if readme and not GROK5.search(head) and GROK5.search(head + "\n" + readme):
+            text = head + "\n" + "\n".join(evidence_lines)
+            if not (GROK5.search(text) and GAME.search(text) and near(text)):
+                print("github skip", full, "only linked news mentions Grok 5")
+                continue
+        kept.append(e)
+
+    def paragraphs(text):
+        return {
+            re.sub(r"\s+", " ", line).strip().lower()
+            for line in text.splitlines()
+            if len(line.strip()) >= 80
+        }
+
+    def title(text):
+        m = re.search(r"^#\s+(.+?)\s*$", text, re.M)
+        return m.group(1).strip().lower() if m else ""
+
+    # Keep the most established copy. GitHub does not mark manually copied repositories as forks.
+    preferred = sorted(
+        kept,
+        key=lambda e: (-int(e.get("stars") or 0), e.get("repo_created") or "", e["name"].lower()),
+    )
+    winners = []
+    for e in preferred:
+        text = readmes.get(e["name"].lower(), "")
+        parts = paragraphs(text)
+        duplicate = None
+        for w in winners:
+            other = readmes.get(w["name"].lower(), "")
+            other_parts = paragraphs(other)
+            if title(text) and title(text) == title(other) and parts and other_parts:
+                common = len(parts & other_parts)
+                if common >= 5 and common / min(len(parts), len(other_parts)) >= 0.6:
+                    duplicate = w
+                    break
+        if duplicate:
+            print("github skip", e["name"], "duplicate of", duplicate["name"])
+        else:
+            winners.append(e)
+    keep_names = {e["name"].lower() for e in winners}
+    return [e for e in kept if e["name"].lower() in keep_names]
+
+
 # ---------------------------------------------------------------- X via Keenable
 # Keenable is a web search index, not the X API. `site:x.com` queries return public X posts with snippets.
 KEENABLE = "https://api.keenable.ai/v1/search/public"
@@ -242,6 +327,8 @@ KNOWN_GAME_PHRASES = [
     ("Toy Car", r"grok-5-toy-car"),
     ("The Lyre of Thaleia", r"thaleia"),
     ("Chomp Kart", r"chomp kart"),
+    ("Cinderwake", r"sanctuary[- ]fan[- ]arpg"),
+    ("开放世界 Pokémon 风格游戏", r"skyreach"),
 ]
 # Words too common to identify a game.
 STOP = set("""grok game games with built make made this that from using play here https http the and for its into about just your have"
@@ -249,6 +336,54 @@ STOP = set("""grok game games with built make made this that from using play her
     " before while where which there these those over under each every other such even much many still first time video"
     " status photo beta model models agents agent session code three threejs playable browser full entire own one prompt"
     " style inspired based all new now out post posts thread demo demos world worlds scene scenes 游戏""".split())
+
+
+# Posts reviewed by hand on 2027-01-02 and found not to be a distinct, new Grok 5 game.
+X_REVIEWED_EXCLUSIONS = {
+    "2138872597618336014": "转述纽约哥斯拉片段；该片段已排除，只是演示视频，不是可玩的游戏",
+    "2138920664241508801": "poteto 的实时 3D 场景演示，不是游戏",
+    "2138923552531214724": "只是回复「wow that's powerful」，本身没有展示游戏",
+    "2138945342284681289": "用 Opus + Astra 做的游戏汇总，不是 Grok 5 游戏",
+    "2138977534888874380": "3D 库和工具清单，不是具体游戏",
+    "2138983846733357253": "模型新闻和评论",
+    "2139051864867950842": "已收录的 ashen_one 开放世界 Pokémon 游戏的后续更新",
+    "2139063000074277347": "直播浏览器游戏 MAYDAY 的转发，与 @_MaxBlade 原帖重复",
+    "2139083681692348706": "能力评测，不是具体游戏",
+    "2139084144235946044": "动作捕捉工具，不是游戏",
+    "2139085777707614550": "模型对比测试，不是具体游戏",
+    "2139107625719746993": "跑分和评论，不是具体游戏",
+    "2139118719020232806": "直播浏览器游戏 MAYDAY 的转发，与 @_MaxBlade 原帖重复",
+    "2139119350787301627": "已收录的 Cinderwake（sanctuary-fan-arpg）的后续更新",
+    "2139142000247001547": "直播浏览器游戏 MAYDAY 的转发，与 @_MaxBlade 原帖重复",
+    "2139165101668356533": "直播浏览器游戏 MAYDAY 的转述，与 @_MaxBlade 原帖重复",
+    "2139131106980975011": "直播浏览器游戏 MAYDAY 的教程式转述，视频画面与 @_MaxBlade 原帖相同",
+}
+# Posts already published before this review. They stay even if a newer rule would match them.
+X_KEEP_PUBLISHED = {
+    "2138741605595283665", "2138854148850290987", "2138915283033268307",
+    "2138740271773094078", "2138740880085582235", "2138811553776586907",
+}
+# Commentary, benchmarks, tooling lists and demos that mention games but do not show a distinct Grok 5 game.
+X_NOT_DISTINCT_GAME = [
+    (r"哥斯拉|godzilla|kaiju", "哥斯拉演示片段或对其的转述，不是可玩的游戏"),
+    (r"动作捕捉|motion[- ]capture|mocap", "动作捕捉工具，不是游戏"),
+    (r"intelligence index|frontier\s?rsi|teslabench|跑分", "跑分或评论，不是具体游戏"),
+    (r"\bagainst\b[^.]{0,80}\b(?:grok 4|gpt|gemini|opus|astra|claude)", "模型对比测试，不是具体游戏"),
+    (r"opus\s*\+\s*astra|opus and astra", "其他模型做的游戏，不是 Grok 5 游戏"),
+    (r"goldmine|\b\d+ free 3d|repos? (?:list|to use)|工具清单|资源清单", "工具或资源清单，不是具体游戏"),
+    (r"^\s*(?:@[A-Za-z0-9_]+\s*)+(?:wow|nice|cool|amazing|great)\b", "只是回复评论，没有展示游戏"),
+]
+
+
+def x_reviewed_reason(sid, text):
+    if sid in X_REVIEWED_EXCLUSIONS:
+        return X_REVIEWED_EXCLUSIONS[sid]
+    if sid in X_KEEP_PUBLISHED:
+        return None
+    for pat, why in X_NOT_DISTINCT_GAME:
+        if re.search(pat, text or "", re.I | re.M):
+            return why
+    return None
 
 
 def post_json(url, payload, headers, timeout=40):
@@ -362,7 +497,7 @@ def known_media_keys(entries):
 
 
 def x_resolve_post(item, known_ids, known_media):
-    """Check the full post. Returns a skip reason, or None. Also records author and media on the item."""
+    """Check the full post. Returns a skip reason, or None. Also records author, media and referenced posts on the item."""
     t = fx_tweet(item["handle"], item["status_id"])
     if not t:
         return None
@@ -383,13 +518,102 @@ def x_resolve_post(item, known_ids, known_media):
         if k in known_media:
             return "视频或图片与已收录条目相同（" + known_media[k] + "）"
     full = text + " " + (q.get("text") or "")
+    item["_refs"] = sorted(refs)
+    item["_media_keys"] = sorted({media_key(md) for md in media + tweet_media(q) if media_key(md)})
     if full.strip():
+        if item["status_id"] not in X_KEEP_PUBLISHED:
+            reason = x_reviewed_reason(item["status_id"], full)
+            if reason:
+                return reason
+            for pat, why in KNOWN_GAME_URLS:
+                if re.search(pat, full, re.I):
+                    return "与已收录条目重复（" + why + "）"
         reason = x_reject_reason(full + " grok 5 game built", item.get("published") or "", set())
         if reason and reason.startswith("与已收录条目重复"):
             return reason
     if media:
         item["media"] = media[0]
     return None
+
+
+# Play addresses of curated games, checked against the full post text.
+KNOWN_GAME_URLS = [
+    (r"sanctuary[- ]fan[- ]arpg", "Cinderwake"),
+    (r"pokemon[- ]legends[- ]skyreach", "开放世界 Pokémon 风格游戏"),
+]
+
+
+def _preview_dhash(path):
+    try:
+        from PIL import Image
+        with Image.open(path) as im:
+            im = im.convert("L").resize((9, 8))
+            px = list(im.getdata())
+    except Exception:
+        return None
+    bits = 0
+    for y in range(8):
+        for x in range(8):
+            bits = (bits << 1) | (1 if px[y * 9 + x] > px[y * 9 + x + 1] else 0)
+    return bits
+
+
+def collapse_x_same_preview(items):
+    """Drop X discoveries whose preview frame is the same picture as an earlier kept discovery
+    (re-uploaded copies of the same video). Posts published before the 2027-01-02 review stay."""
+    order = sorted(items, key=lambda p: (p.get("published") or "9999", int(p["status_id"])))
+    kept = []
+    drop = set()
+    for p in order:
+        f = (p.get("preview") or {}).get("file")
+        h = _preview_dhash(os.path.join(ROOT, f)) if f and os.path.exists(os.path.join(ROOT, f)) else None
+        same = None
+        if h is not None:
+            for k, kh in kept:
+                if kh is not None and bin(h ^ kh).count("1") <= 3:
+                    same = k
+                    break
+        if same and p["status_id"] not in X_KEEP_PUBLISHED:
+            print("x skip", p["status_id"], "@" + p["handle"], "预览画面与 X 发现 @" + same["handle"], same["status_id"], "相同，是同一游戏的转发或转述")
+            drop.add(p["status_id"])
+            continue
+        kept.append((p, h))
+    return [p for p in items if p["status_id"] not in drop]
+
+
+def collapse_x_reposts(items, skipped):
+    """Keep one post per game among X discoveries: drop posts that quote or link another kept post,
+    or that share its video or image. The earliest post (then the lowest status id) is kept."""
+    order = sorted(items, key=lambda p: (p.get("published") or "9999", int(p["status_id"])))
+    kept = []
+    for p in order:
+        refs = set(p.get("_refs") or [])
+        keys = set(p.get("_media_keys") or [])
+        if p.get("media"):
+            keys.add(media_key(p["media"]))
+        dup = None
+        for k in kept:
+            k_keys = set(k.get("_media_keys") or [])
+            if k.get("media"):
+                k_keys.add(media_key(k["media"]))
+            if k["status_id"] in refs or p["status_id"] in set(k.get("_refs") or []) or (keys & k_keys):
+                dup = k
+                break
+        if dup and p["status_id"] not in X_KEEP_PUBLISHED:
+            skipped.append((p["status_id"], p["handle"], "与 X 发现 @" + dup["handle"] + " " + dup["status_id"] + " 是同一游戏的转发或转述"))
+            continue
+        if dup and dup["status_id"] not in X_KEEP_PUBLISHED:
+            kept.remove(dup)
+            skipped.append((dup["status_id"], dup["handle"], "与 X 发现 @" + p["handle"] + " " + p["status_id"] + " 是同一游戏的转发或转述"))
+        kept.append(p)
+    keep_ids = {p["status_id"] for p in kept}
+    out = []
+    for p in items:
+        p.pop("_refs", None)
+        p.pop("_media_keys", None)
+        if p["status_id"] in keep_ids:
+            out.append(p)
+    return out
 
 
 def x_search_keenable(entries, excluded, previous):
@@ -427,6 +651,8 @@ def x_search_keenable(entries, excluded, previous):
         reason = None
         if p["status_id"] in known_ids:
             reason = "已在人工核对清单中"
+        elif x_reviewed_reason(p["status_id"], text):
+            reason = x_reviewed_reason(p["status_id"], text)
         elif text:
             reason = x_reject_reason(text, p.get("published") or "", known_words)
         if reason:
@@ -445,7 +671,7 @@ def x_search_keenable(entries, excluded, previous):
         r = h["result"]
         text = (r.get("snippet") or "") + " " + (r.get("title") or "")
         published = (r.get("published_at") or "")[:10]
-        reason = x_reject_reason(text, published, known_words)
+        reason = x_reviewed_reason(sid, text) or x_reject_reason(text, published, known_words)
         if reason:
             skipped.append((sid, h["handle"], reason))
             continue
@@ -467,6 +693,7 @@ def x_search_keenable(entries, excluded, previous):
             skipped.append((item["status_id"], item["handle"], verdict))
             continue
         resolved.append(item)
+    resolved = collapse_x_reposts(resolved, skipped)
     status["skipped"] = len(skipped)
     return resolved, status, skipped
 
@@ -878,6 +1105,8 @@ def main():
         if gh_errors:
             print("some GitHub searches failed:", gh_errors)
 
+    auto = clean_github_discoveries(auto)
+
     x_items, x_status, x_skipped = x_search_keenable(entries, curated.get("excluded", []), prev.get("x_discovered", []))
     if x_status.get("failed"):
         print("::warning::Keenable X search failed for every query; keeping previously found X posts.", x_status.get("errors"))
@@ -919,6 +1148,8 @@ def main():
                 make_x_preview(x)
             except Exception as ex:
                 print("preview failed for", x["status_id"], ex)
+    x_items = collapse_x_same_preview(x_items)
+    data["x_discovered"] = x_items
     readme = render(data, media)
     readme = rewrite_play_links_to_norgamer(readme)
     old_readme = open(README, encoding="utf-8").read() if os.path.exists(README) else ""

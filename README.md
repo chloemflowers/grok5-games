@@ -5,12 +5,12 @@ NorGamer：[https://norgamer.com/](https://norgamer.com/)
 收集用 Grok 5（2026 年 12 月 31 日开放 beta）制作的游戏、可游玩的 3D 世界和相关开源仓库。来源包括 X 上的公开帖子、GitHub 仓库、Grok 5 官方发布页、各个可玩页面，以及 LINUX DO 上的相关讨论。
 
 - 人工核对的条目：**36** 条，其中游戏 **31** 款，其余是可游玩的 3D 世界、场景演示和合集
-- GitHub 每日自动发现的仓库：**2** 个
-- 每日通过 Keenable 在 X 上自动发现的帖子：**6** 条
-- 最近更新：2027-01-01 21:37（北京时间）
+- GitHub 每日自动发现的仓库：**3** 个
+- 每日通过 Keenable 在 X 上自动发现的帖子：**9** 条
+- 最近更新：2027-01-02 12:49（北京时间）
 - 首次收集：2027-01-01（北京时间）
 
-预览图：下面的表格里有 **35** 条带图片或视频截图，点图片可以打开游戏页面或原帖。标注「视频截图」的是原帖视频里的一帧，GitHub 不能直接播放外部视频，点图可以去原帖看视频。
+预览图：下面的表格里有 **38** 条带图片或视频截图，点图片可以打开游戏页面或原帖。标注「视频截图」的是原帖视频里的一帧，GitHub 不能直接播放外部视频，点图可以去原帖看视频。
 
 > 「Grok 5 游戏」在这些来源里基本都指**用 Grok 5 做出来的游戏**，包括官方演示和网友作品，不是以 Grok 5 为题材的游戏。每条都附上来源链接；只在汇总帖里出现、页面本身没有注明模型的条目，会在说明里写清楚。
 
@@ -77,15 +77,19 @@ NorGamer：[https://norgamer.com/](https://norgamer.com/)
 | <a href="https://x.com/anishathalye/status/2138740271773094078"><img src="assets/previews/x-2138740271773094078.jpg" width="240" alt="预览"></a><br>视频截图 | @anishathalye | 2026-12-31 | One prompt to Grok 5 Beta: make those fake mobile game ads real. About six hours later: a native iPhone roguelite with 20 levels, 9 bosses, 80 perks, and its own Metal renderer. Tip: use a Grok Build project to put an agent swarm on it. These agents even wrote their own bots to play-test and balance the game. | [查看](https://x.com/anishathalye/status/2138740271773094078) | 2027-01-01 |
 | <a href="https://x.com/nonnag/status/2138740880085582235"><img src="assets/previews/x-2138740880085582235.jpg" width="240" alt="预览"></a><br>视频截图 | @nonnag | 2026-12-31 | Grok 5 has been super fun, the team mega cooked! > make an arcade golf game > but it should be a race in real time. not turn-based. > and everyone's wearing rollerskates and jetpacks > and players get rewarded for winning their fistfights | [查看](https://x.com/nonnag/status/2138740880085582235) | 2027-01-01 |
 | <a href="https://x.com/Grummz/status/2138811553776586907"><img src="assets/previews/x-2138811553776586907.jpg" width="240" alt="预览"></a><br>视频截图 | @Grummz | 2027-01-01 | # Grummz on X: "Grok 5 looks really good at 3d. No blender, just code, and a custom engine. I’ll say this, that even though I am making an open source engine, that the time for general engines will draw to a close quickly. We’re coming back to the days where a custom engine, designed for the game itself specifically, is going to be better than a general purpose solution. Faster and with unique fea | [查看](https://x.com/Grummz/status/2138811553776586907) | 2027-01-01 |
+| <a href="https://x.com/Maxq5xs/status/2139025699138945318"><img src="assets/previews/x-2139025699138945318.jpg" width="240" alt="预览"></a><br>视频截图 | @Maxq5xs | 2027-01-01 | 以前测大模型，能画出一张像样的“鹈鹕骑单车” SVG 就够大伙吹半天了，现在 @CuiMao 用 Grok 5 直接把这梗做成了多人在线游戏‼️🤯 这可玩版直接就端上来了。他原话给得特别高：“现在你完全可以把你的项目放心交给 Grok 5 去创作，因为它的创造力是绝对的 SOTA 级别。” 我很期待正式发布出来 Grok5 到底有多强了！ https://t.co/xamFhgs48i | [查看](https://x.com/Maxq5xs/status/2139025699138945318) | 2027-01-02 |
+| <a href="https://x.com/_MaxBlade/status/2139032396557115703"><img src="assets/previews/x-2139032396557115703.jpg" width="240" alt="预览"></a><br>视频截图 | @_MaxBlade | 2027-01-01 | Grok 5 built this entire game in a couple hours. live on stream. zero game engine, in the browser, people in chat were getting over 300 fps on discrete graphics cards. i have no words 🤯 you can play the whole game here! Its literally a copy of COD's Hijacked map. AI is great at copying ideas but I have yet to see an original one. | [查看](https://x.com/_MaxBlade/status/2139032396557115703) | 2027-01-02 |
+| <a href="https://x.com/Baconbrix/status/2139160881464324235"><img src="assets/previews/x-2139160881464324235.jpg" width="240" alt="预览"></a><br>视频截图 | @Baconbrix | 2027-01-02 | Grok 5 built something I've never seen in any game before. In order to "escape the sandbox" you open a second browser window and move it around to get leave containment. It casually broke the fourth wall using obscure browser APIs. I feel like we've crossed a threshold with Grok where it can now build games that actually feel fun and interesting to play. | [查看](https://x.com/Baconbrix/status/2139160881464324235) | 2027-01-02 |
 
-最近一次 Keenable 搜索：12/12 个查询成功，检查了 69 条 X 帖子（2027-01-01 21:37，北京时间）。
+最近一次 Keenable 搜索：12/12 个查询成功，检查了 97 条 X 帖子（2027-01-02 12:48，北京时间）。
 
 ## GitHub 每日自动发现
 
 | 仓库 | 描述 | 主页 | 星标 | 首次发现 |
 |---|---|---|---|---|
 | [s045pd/awesome-grok5-videos](https://github.com/s045pd/awesome-grok5-videos) | Curated showcase of AI-generated videos, interactive 3D scenes, motion graphics, and playable demos built with Grok 5. | [https://skillbay.dev/ai-videos/grok-5](https://skillbay.dev/ai-videos/grok-5) | 0 | 2027-01-01 |
-| [yihui-dev/awesome-grok5](https://github.com/yihui-dev/awesome-grok5) | A field guide to Grok 5 posts, with source credits and hands-on exercises by Skillry | — | 0 | 2027-01-01 |
+| [yihui-dev/awesome-grok5](https://github.com/yihui-dev/awesome-grok5) | Grok 5 projects in action, from browser games to 3D simulations. Browse the gallery on Skillry or follow each demo back to its creator | [https://skillry.dev/ai-videos/grok-5?utm_source=github&utm_medium=referral&utm_campaign=awesome_grok5&utm_content=about](https://skillry.dev/ai-videos/grok-5?utm_source=github&utm_medium=referral&utm_campaign=awesome_grok5&utm_content=about) | 3 | 2027-01-01 |
+| [JonnyBeoulve/Intergalactic-Highway](https://github.com/JonnyBeoulve/Intergalactic-Highway) | Synthwave arcade racer through the neon streets of Chongqing at night. Browser game built with Three.js and Grok 5. | — | 0 | 2027-01-02 |
 
 ## 官方发布页上的试玩链接
 
@@ -116,7 +120,8 @@ NorGamer：[https://norgamer.com/](https://norgamer.com/)
 | Dune II Browser Skirmish | [https://dune2v.fly.dev/](https://norgamer.com/zh/game/dune-ii-skirmish) | 可访问 | Dune II — Browser Skirmish | 否 |
 | Kill the Sky | [https://kill-the-sky.apps.grok.bot/](https://norgamer.com/zh/game/kill-the-sky) | 可访问 | Kill the Sky | 否 |
 | Where Is Starman? | [https://starman.apps.grok.bot/](https://norgamer.com/zh/game/starman) | 可访问 | Where Is Starman? · Tesla Roadster Tracker | 否 |
-| s045pd/awesome-grok5-videos | [https://skillbay.dev/ai-videos/grok-5](https://skillbay.dev/ai-videos/grok-5) | HTTP 404 | — | 否 |
+| s045pd/awesome-grok5-videos | [https://skillbay.dev/ai-videos/grok-5](https://skillbay.dev/ai-videos/grok-5) | 可访问 | Grok 5 Videos, 3D Scenes and Games \| SkillBay | 是 |
+| yihui-dev/awesome-grok5 | [https://skillry.dev/ai-videos/grok-5?utm_source=github&utm_medium=referral&utm_campaign=awesome_grok5&utm_content=about](https://skillry.dev/ai-videos/grok-5?utm_source=github&utm_medium=referral&utm_campaign=awesome_grok5&utm_content=about) | 可访问 | Grok 5 Use Cases: Games, 3D Scenes and Code Demos \| Skillry | 是 |
 
 ## LINUX DO 上的相关讨论
 

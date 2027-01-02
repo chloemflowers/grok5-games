@@ -1,6 +1,6 @@
 {
   "collected_at": "2027-01-01",
-  "updated_at": "2027-01-01 21:37",
+  "updated_at": "2027-01-02 12:49",
   "entries": [
     {
       "id": "sf-racing",
@@ -758,10 +758,10 @@
       "name": "yihui-dev/awesome-grok5",
       "category": "github-auto",
       "kind": "repo",
-      "summary": "A field guide to Grok 5 posts, with source credits and hands-on exercises by Skillry",
-      "play_url": null,
+      "summary": "Grok 5 projects in action, from browser games to 3D simulations. Browse the gallery on Skillry or follow each demo back to its creator",
+      "play_url": "https://skillry.dev/ai-videos/grok-5?utm_source=github&utm_medium=referral&utm_campaign=awesome_grok5&utm_content=about",
       "repo_url": "https://github.com/yihui-dev/awesome-grok5",
-      "stars": 0,
+      "stars": 3,
       "repo_created": "2027-01-01",
       "first_seen": "2027-01-01",
       "sources": [
@@ -769,6 +769,25 @@
           "type": "github",
           "url": "https://github.com/yihui-dev/awesome-grok5",
           "label": "yihui-dev/awesome-grok5"
+        }
+      ]
+    },
+    {
+      "id": "gh-jonnybeoulve-intergalactic-highway",
+      "name": "JonnyBeoulve/Intergalactic-Highway",
+      "category": "github-auto",
+      "kind": "repo",
+      "summary": "Synthwave arcade racer through the neon streets of Chongqing at night. Browser game built with Three.js and Grok 5.",
+      "play_url": null,
+      "repo_url": "https://github.com/JonnyBeoulve/Intergalactic-Highway",
+      "stars": 0,
+      "repo_created": "2027-01-01",
+      "first_seen": "2027-01-02",
+      "sources": [
+        {
+          "type": "github",
+          "url": "https://github.com/JonnyBeoulve/Intergalactic-Highway",
+          "label": "JonnyBeoulve/Intergalactic-Highway"
         }
       ]
     }
@@ -931,15 +950,88 @@
         "link": "https://x.com/Grummz/status/2138811553776586907",
         "source": "X 原帖视频截图"
       }
+    },
+    {
+      "status_id": "2139025699138945318",
+      "handle": "Maxq5xs",
+      "url": "https://x.com/Maxq5xs/status/2139025699138945318",
+      "published": "2027-01-01",
+      "snippet": "以前测大模型，能画出一张像样的“鹈鹕骑单车” SVG 就够大伙吹半天了，现在 @CuiMao 用 Grok 5 直接把这梗做成了多人在线游戏‼️🤯 这可玩版直接就端上来了。他原话给得特别高：“现在你完全可以把你的项目放心交给 Grok 5 去创作，因为它的创造力是绝对的 SOTA 级别。” 我很期待正式发布出来 Grok5 到底有多强了！ https://t.co/xamFhgs48i",
+      "queries": [
+        "site:x.com \"用 Grok 5\" 游戏"
+      ],
+      "first_seen": "2027-01-02",
+      "author": "Maxq5xs",
+      "media": {
+        "type": "video",
+        "url": "https://video.twimg.com/amplify_video/2139013273513291776/vid/avc1/1920x1080/W706UK20Uqy3eDmc.mp4?tag=29",
+        "thumb": "https://pbs.twimg.com/amplify_video_thumb/2139013273513291776/img/yCWdZfNGRbm2h7fv.jpg",
+        "duration": 60
+      },
+      "preview": {
+        "file": "assets/previews/x-2139025699138945318.jpg",
+        "kind": "video",
+        "link": "https://x.com/Maxq5xs/status/2139025699138945318",
+        "source": "X 原帖视频截图"
+      }
+    },
+    {
+      "status_id": "2139032396557115703",
+      "handle": "_MaxBlade",
+      "url": "https://x.com/_MaxBlade/status/2139032396557115703",
+      "published": "2027-01-01",
+      "snippet": "Grok 5 built this entire game in a couple hours. live on stream. zero game engine, in the browser, people in chat were getting over 300 fps on discrete graphics cards. i have no words 🤯 you can play the whole game here! Its literally a copy of COD's Hijacked map. AI is great at copying ideas but I have yet to see an original one.",
+      "queries": [
+        "site:x.com \"Grok 5\" browser game",
+        "site:x.com \"Grok 5\" built game playable"
+      ],
+      "first_seen": "2027-01-02",
+      "author": "_MaxBlade",
+      "media": {
+        "type": "video",
+        "url": "https://video.twimg.com/amplify_video/2139031942188187648/vid/avc1/1920x1080/kd2eNBMT2EWREIrc.mp4?tag=29",
+        "thumb": "https://pbs.twimg.com/amplify_video_thumb/2139031942188187648/img/dYDigvgLw0orUfcx.jpg",
+        "duration": 57
+      },
+      "preview": {
+        "file": "assets/previews/x-2139032396557115703.jpg",
+        "kind": "video",
+        "link": "https://x.com/_MaxBlade/status/2139032396557115703",
+        "source": "X 原帖视频截图"
+      }
+    },
+    {
+      "status_id": "2139160881464324235",
+      "handle": "Baconbrix",
+      "url": "https://x.com/Baconbrix/status/2139160881464324235",
+      "published": "2027-01-02",
+      "snippet": "Grok 5 built something I've never seen in any game before. In order to \"escape the sandbox\" you open a second browser window and move it around to get leave containment. It casually broke the fourth wall using obscure browser APIs. I feel like we've crossed a threshold with Grok where it can now build games that actually feel fun and interesting to play.",
+      "queries": [
+        "site:x.com \"Grok 5\" browser game"
+      ],
+      "first_seen": "2027-01-02",
+      "author": "Baconbrix",
+      "media": {
+        "type": "video",
+        "url": "https://video.twimg.com/amplify_video/2139160485362581504/vid/avc1/3454x2118/RERkc-hlieQgaucP.mp4?tag=29",
+        "thumb": "https://pbs.twimg.com/amplify_video_thumb/2139160485362581504/img/lpcvLv_iBhugaelQ.jpg",
+        "duration": 51.775
+      },
+      "preview": {
+        "file": "assets/previews/x-2139160881464324235.jpg",
+        "kind": "video",
+        "link": "https://x.com/Baconbrix/status/2139160881464324235",
+        "source": "X 原帖视频截图"
+      }
     }
   ],
   "x_search": {
     "ok_queries": 12,
     "total_queries": 12,
     "errors": [],
-    "candidates": 69,
-    "checked_at": "2027-01-01 21:37",
-    "skipped": 52
+    "candidates": 97,
+    "checked_at": "2027-01-02 12:48",
+    "skipped": 83
   },
   "official_page": {
     "ok": true,
@@ -966,7 +1058,7 @@
       "reachable": true,
       "title": "SF Racing",
       "mentions_grok5": false,
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "manhattan-project": {
       "url": "https://the-manhattan-project-grok.com/",
@@ -974,7 +1066,7 @@
       "reachable": true,
       "title": "The Manhattan Project · Grok 5",
       "mentions_grok5": true,
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "grand-detour": {
       "url": "https://grand-detour.vercel.app/",
@@ -982,7 +1074,7 @@
       "reachable": true,
       "title": "Grand Detour",
       "mentions_grok5": false,
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "aaa-experiments": {
       "url": "https://maple-pebble-kite.potetos.workers.dev/",
@@ -990,7 +1082,7 @@
       "reachable": true,
       "title": "Grok AAA Experiments",
       "mentions_grok5": false,
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "uiuc-campus": {
       "url": "https://uiuc.siraj.page/",
@@ -998,7 +1090,7 @@
       "reachable": true,
       "title": "Urbana-Champaign Campus",
       "mentions_grok5": false,
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "dont-move": {
       "url": "https://bebuu-998.github.io/horror-dino-game/",
@@ -1006,7 +1098,7 @@
       "reachable": true,
       "title": "DON'T MOVE",
       "mentions_grok5": false,
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "payback": {
       "url": "https://payback.dannylimanseta.com/",
@@ -1014,7 +1106,7 @@
       "reachable": true,
       "title": "Payback",
       "mentions_grok5": false,
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "cinderwake": {
       "url": "https://sanctuary-fan-arpg.vercel.app/",
@@ -1022,7 +1114,7 @@
       "reachable": true,
       "title": "Cinderwake — A Dark Fantasy Action RPG",
       "mentions_grok5": false,
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "toy-car": {
       "url": "https://tests.jazii.dev/tests/grok-5-toy-car/",
@@ -1030,7 +1122,7 @@
       "reachable": true,
       "title": "Toy Car",
       "mentions_grok5": false,
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "pill-guys": {
       "url": "https://pillguys.fun/",
@@ -1038,7 +1130,7 @@
       "reachable": true,
       "title": "Pill Guys — the knockout pill race",
       "mentions_grok5": false,
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "farty-bird": {
       "url": "https://labs.ghuntley.com/games/farty-bird/",
@@ -1046,7 +1138,7 @@
       "reachable": true,
       "title": "Farty Bird · Labs",
       "mentions_grok5": false,
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "gibber-isle": {
       "url": "https://labs.ghuntley.com/games/monkey-island/",
@@ -1054,7 +1146,7 @@
       "reachable": true,
       "title": "The Jinx of Gibber Isle · Labs",
       "mentions_grok5": false,
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "ghuntley-labs": {
       "url": "https://labs.ghuntley.com/games/",
@@ -1062,7 +1154,7 @@
       "reachable": true,
       "title": "games · labs.ghuntley.com",
       "mentions_grok5": false,
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "sunchaser-gp": {
       "url": "https://mikepat711.github.io/kart-ab-test/game-a/",
@@ -1070,7 +1162,7 @@
       "reachable": true,
       "title": "Sunchaser GP",
       "mentions_grok5": false,
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "last-lap": {
       "url": "https://lastlap30.vercel.app/",
@@ -1078,7 +1170,7 @@
       "reachable": true,
       "title": "Last Lap • 30-Second Toy Racing",
       "mentions_grok5": false,
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "nova-run": {
       "url": "https://nova-run.apps.grok.bot/",
@@ -1086,7 +1178,7 @@
       "reachable": true,
       "title": "Nova Run: 3D Space Pinball",
       "mentions_grok5": false,
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "dune-ii-skirmish": {
       "url": "https://dune2v.fly.dev/",
@@ -1094,7 +1186,7 @@
       "reachable": true,
       "title": "Dune II — Browser Skirmish",
       "mentions_grok5": false,
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "kill-the-sky": {
       "url": "https://kill-the-sky.apps.grok.bot/",
@@ -1102,7 +1194,7 @@
       "reachable": true,
       "title": "Kill the Sky",
       "mentions_grok5": false,
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "starman": {
       "url": "https://starman.apps.grok.bot/",
@@ -1110,15 +1202,23 @@
       "reachable": true,
       "title": "Where Is Starman? · Tesla Roadster Tracker",
       "mentions_grok5": false,
-      "checked": "2027-01-01"
+      "checked": "2027-01-02"
     },
     "gh-s045pd-awesome-grok5-videos": {
       "url": "https://skillbay.dev/ai-videos/grok-5",
-      "status": 404,
-      "reachable": false,
-      "title": "",
-      "mentions_grok5": false,
-      "checked": "2027-01-01"
+      "status": 200,
+      "reachable": true,
+      "title": "Grok 5 Videos, 3D Scenes and Games | SkillBay",
+      "mentions_grok5": true,
+      "checked": "2027-01-02"
+    },
+    "gh-yihui-dev-awesome-grok5": {
+      "url": "https://skillry.dev/ai-videos/grok-5?utm_source=github&utm_medium=referral&utm_campaign=awesome_grok5&utm_content=about",
+      "status": 200,
+      "reachable": true,
+      "title": "Grok 5 Use Cases: Games, 3D Scenes and Code Demos | Skillry",
+      "mentions_grok5": true,
+      "checked": "2027-01-02"
     }
   },
   "excluded": [
